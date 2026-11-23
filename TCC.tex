@@ -43,9 +43,82 @@
 
 
 \renewcommand{\listfigurename}{}
-\addto\captionsbrazil{\renewcommand{\tablename}{Quadro}}
+% Quadros: float próprio, com contador e lista separados das tabelas
+% (mesma definição que o memoir usa para figure e table; o pacote float,
+% carregado no sty, substitui o \newfloat do memoir, por isso a definição
+% é feita aqui à mão)
+\makeatletter
+\expandafter\edef\csname ftype@quadro\endcsname{\the\c@newflo@tctr}
+\global\advance\c@newflo@tctr \c@newflo@tctr
+\newcounter{quadro}
+\renewcommand{\thequadro}{\arabic{quadro}}
+\providecommand{\theHquadro}{quadro.\arabic{quadro}}
+\def\ext@quadro{loq}
+\@ifundefined{c@loqdepth}{\newcounter{loqdepth}}{}
+\setcounter{loqdepth}{1}
+\def\fps@quadro{htbp}
+\def\fnum@quadro{Quadro~\thequadro}
+\def\flegquadro{Quadro}
+\def\flegtocquadro#1{}
+\newenvironment{quadro}{\@float{quadro}}{\end@float}
+\makeatother
+\newlistof{listadequadros}{loq}{Lista de quadros}
+
+% Fonte (e nota) abaixo do elemento, alinhada à margem esquerda dele.
+% Uso: \begin{elemento}{Fonte: ...} <imagem, tabela ou desenho> \end{elemento}
+\newsavebox{\tccelemento}
+\newenvironment{elemento}[1]{%
+  \def\tccfonte{#1}%
+  \begin{lrbox}{\tccelemento}}{%
+  \end{lrbox}%
+  \begin{minipage}{\wd\tccelemento}
+    \usebox{\tccelemento}\par\vspace{2pt}
+    {\footnotesize\raggedright\tccfonte\par}
+  \end{minipage}}
 \renewcommand{\lstlistingname}{Código}
-\begin{document} 
+
+% Lista de códigos (lê o arquivo .lol gerado pelo pacote listings)
+\newlistof{listadecodigos}{lol}{Lista de códigos}
+
+% Entradas das listas com o nome do elemento (ex.: "Figura 1 – Etapas do trabalho").
+% Precisa ficar no preâmbulo: depois do \begin{document} o titletoc só grava
+% a definição nos arquivos auxiliares.
+\titlecontents{figure}[5.5em]{}
+  {\contentslabel[\figurename~\thecontentslabel~\textendash]{5.5em}}{}
+  {\titlerule*[0.6em]{.}\contentspage}
+\titlecontents{table}[5.5em]{}
+  {\contentslabel[\tablename~\thecontentslabel~\textendash]{5.5em}}{}
+  {\titlerule*[0.6em]{.}\contentspage}
+\contentsuse{quadro}{loq}
+\titlecontents{quadro}[5.5em]{}
+  {\contentslabel[Quadro~\thecontentslabel~\textendash]{5.5em}}{}
+  {\titlerule*[0.6em]{.}\contentspage}
+\contentsuse{lstlisting}{lol}
+\titlecontents{lstlisting}[6.5em]{}
+  {\contentslabel[\lstlistingname~\thecontentslabel~\textendash]{6.5em}}{}
+  {\titlerule*[0.6em]{.}\contentspage}
+
+% Sumário com a mesma hierarquia do texto (NBR 6024): capítulos em
+% CAIXA ALTA negrito, seções em CAIXA ALTA sem negrito, subseções em negrito
+\renewcommand{\cftsectionfont}{\normalfont}
+\renewcommand{\cftsectionpagefont}{\normalfont}
+\renewcommand{\cftsubsectionfont}{\bfseries}
+\renewcommand{\cftsubsectionpagefont}{\bfseries}
+
+% Seções em maiúsculas também no sumário, como aparecem no texto
+\makeatletter
+\let\tcc@ttl@addcontentsline\ttl@addcontentsline
+\def\tcc@nivelsecao{section}
+\def\ttl@addcontentsline#1#2{%
+  \def\tcc@nivel{#1}%
+  \ifx\tcc@nivel\tcc@nivelsecao
+    \tcc@ttl@addcontentsline{#1}{\texorpdfstring{\MakeUppercase{#2}}{#2}}%
+  \else
+    \tcc@ttl@addcontentsline{#1}{#2}%
+  \fi}
+\makeatother
+
+\begin{document}
 \pagestyle{empty}
 \maketitle
 \newpage
@@ -90,42 +163,44 @@
 
 \vspace*{10pt}
 \begin{center}
-\imprimirtituloTCC
-\vspace*{60pt}
+{\fontsize{14}{20}\selectfont \textbf{\imprimirautor}\par}
+\vspace*{20pt}
+{\XVIPT\imprimirtituloTCC\par}
+\vspace*{25pt}
 \begin{adjustwidth}{6cm}{-1cm}
 Trabalho de conclusão de curso apresentado à \imprimircoordenacaoTCC, do Centro Universitário do Distrito Federal -- UDF, como requisito parcial para obtenção do grau de bacharel em \imprimircursoTCC. \\[2mm]
 
 Orientador: \imprimirorientadorTCC.
 \end{adjustwidth}
-\vspace*{40pt}
+\vspace*{25pt}
 Brasília, \underline{\hspace{2cm}} de \underline{\hspace{4cm}} de 2026.
 
-\vspace*{30pt}
+\vspace*{20pt}
 \begin{tabular}{p{7cm}}
     \hline
     \centering NOME DO EXAMINADOR \\
     \centering Titulação \\
-    \centering Instituição a qual é filiado
+    \centering Instituição à qual é filiado
 \end{tabular}
 
-\vspace*{30pt}
+\vspace*{20pt}
 \begin{tabular}{p{7cm}}
     \hline
     \centering NOME DO EXAMINADOR \\
     \centering Titulação \\
-    \centering Instituição a qual é filiado
+    \centering Instituição à qual é filiado
 \end{tabular}
 
-\vspace*{30pt}
+\vspace*{20pt}
 \begin{tabular}{p{7cm}}
     \hline
     \centering NOME DO EXAMINADOR \\
     \centering Titulação \\
-    \centering Instituição a qual é filiado
+    \centering Instituição à qual é filiado
 \end{tabular}
 \end{center}
 
-\vspace*{40pt}
+\vspace*{20pt}
 Nota: \underline{\hspace{2cm}}
 
 
@@ -169,7 +244,7 @@ Nelson Mandela
 Este trabalho trata da atualização de sistemas legados para novas tecnologias com o uso de agentes de IA para desenvolvimento. O objetivo é identificar os desafios desse uso, do ponto de vista do desenvolvimento. Para isso, foi realizada uma revisão de estudos recentes sobre o tema, e os desafios encontrados foram organizados em categorias. Em seguida, foi conduzido um estudo de caso com um sistema real, feito em Power Apps, no qual quatro regras de negócio foram convertidas para Python com o auxílio de um agente de IA. A conversão foi realizada duas vezes, a segunda em uma pasta isolada, sem acesso do agente aos resultados esperados. Os resultados do código novo foram comparados com os obtidos pelas fórmulas originais, executadas em um aplicativo de teste com dados inventados, e as dúvidas registradas em cada conversão foram analisadas. Por se tratar de poucas regras e de dados inventados, as conclusões se aplicam apenas ao caso estudado.
 
 \vspace*{20pt}
-\textbf{Palavras-chave:} Sistemas legados. Modernização de software. Agentes de IA. Desenvolvimento de software.
+\textbf{Palavras-chave:} sistemas legados; modernização de software; agentes de IA; desenvolvimento de software.
 \end{resumo2}
 
 
@@ -181,32 +256,63 @@ Este trabalho trata da atualização de sistemas legados para novas tecnologias 
 This work addresses the update of legacy systems to new technologies using AI development agents. The objective is to identify the challenges of this use from a development perspective. To do so, a review of recent studies on the subject was carried out, and the challenges found were organized into categories. Then, a case study was conducted with a real system built in Power Apps, in which four business rules were converted to Python with the help of an AI agent. The conversion was carried out twice, the second in an isolated folder, without the agent having access to the expected results. The results of the new code were compared with those obtained by the original formulas, run in a test application with made-up data, and the doubts recorded in each conversion were analyzed. Since only a few rules were converted and the data were made up, the conclusions apply only to the case studied.
 
 \vspace*{20pt}
-\textbf{Keywords:} Legacy systems. Software modernization. AI agents. Software development.
+\textbf{Keywords:} legacy systems; software modernization; AI agents; software development.
 \end{abstract}
 
 
 % -------------------------------
 % Lista de Figuras
 % -------------------------------
-\newpage
+\cleardoublepage
 \listoffigures*
+
+% -------------------------------
+% Lista de Quadros
+% -------------------------------
+\cleardoublepage
+\listadequadros*
 
 % -------------------------------
 % Lista de Tabelas
 % -------------------------------
+\cleardoublepage
+\listoftables*
 
+% -------------------------------
+% Lista de Códigos
+% -------------------------------
+\cleardoublepage
+\listadecodigos*
 
+% -------------------------------
+% Lista de abreviaturas e siglas
+% -------------------------------
+\cleardoublepage
+\begin{siglas}
+  \item[API] Interface de programação de aplicações
+  \item[COBOL] \textit{Common Business-Oriented Language}
+  \item[CSV] Valores separados por vírgula
+  \item[ERP] Planejamento de recursos empresariais
+  \item[IA] Inteligência artificial
+  \item[IBM] International Business Machines
+  \item[MUMPS] \textit{Massachusetts General Hospital Utility Multi-Programming System}
+  \item[UDF] Centro Universitário do Distrito Federal
+\end{siglas}
 
 % -------------------------------
 % Sumario
 % -------------------------------
+\cleardoublepage
 \tableofcontents*
-%\cleardoublepage
+\cleardoublepage
 
  
 % -------------------------------
 % INICIO DO TRABALHO - CAPÍTULOS
 % -------------------------------
+% NBR 6024: seção primária (capítulo, referências e apêndices) em CAIXA ALTA negrito
+\setboolean{ABNTEXupperchapter}{true}
+\renewcommand{\ABNTEXchapterfont}{\sffamily\bfseries}
 \textual 
 \chapter{Introdução}
 \input{capitulos/cap1_introducao}
@@ -226,7 +332,7 @@ This work addresses the update of legacy systems to new technologies using AI de
 \label{cap:metodologia}
 \input{capitulos/proposta}
 
-\chapter{Resultados e Considerações Finais}
+\chapter{Resultados e Discussão}
 \label{cap:resultados}
 \input{capitulos/resultados}
 

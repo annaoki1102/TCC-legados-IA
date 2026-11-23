@@ -61,7 +61,10 @@
 % --------------------------------------------------------
 % Acerta a Seção
 % --------------------------------------------------------
-\titleformat{\section}[block]{\bfseries\MakeUppercase}{\textbf{\thesection}}{1em}{\MakeUppercase}
+% NBR 6024: seção secundária em CAIXA ALTA, sem negrito
+\titleformat{\section}[block]{\normalfont}{\thesection}{1em}{\MakeUppercase}
+% NBR 6024: seção terciária em minúsculas, com negrito
+\titleformat{\subsection}[block]{\normalfont\sffamily\large\bfseries}{\thesubsection}{1em}{}
 
 \renewcommand{\listfigurename}{LISTA DE FIGURAS} % Personalize o título da lista de figuras
 
@@ -133,7 +136,7 @@
 	\end{adjustwidth}
     \vspace*{\fill}
 	\begin{center}
-		{\XVIPT\MakeUppercase\@cidade\par}
+		{\XVIPT\MakeUppercase\@cidade \\ \@ano \par}
 	\end{center}\par
 }
 

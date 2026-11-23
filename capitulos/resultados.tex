@@ -24,13 +24,14 @@ Para saber o resultado certo de cada caso, as fórmulas originais foram rodadas 
 \section{Resultado da comparação e dos testes}
 \label{sec:testes}
 
-A comparação entre o código em Python e os valores esperados foi realizada por um script, executado fora da pasta do agente (Apêndice~\ref{ap:comparacao}). Dos 41 valores esperados, os 41 foram iguais aos calculados pelo código. O Quadro~\ref{quad:comparacao} apresenta o resultado por regra.
+A comparação entre o código em Python e os valores esperados foi realizada por um script, executado fora da pasta do agente (Apêndice~\ref{ap:comparacao}). Dos 41 valores esperados, os 41 foram iguais aos calculados pelo código. A Tabela~\ref{tab:comparacao} apresenta o resultado por regra.
 
 \begin{table}[htb]
 \centering
 \caption{Resultado da comparação com os valores esperados, por regra}
-\label{quad:comparacao}
+\label{tab:comparacao}
 \small
+\begin{elemento}{Fonte: elaborado pela autora, com base na saída do script de comparação.}
 \begin{tabular}{p{5.6cm}p{2.2cm}p{1.6cm}p{1.8cm}}
 \toprule
 \textbf{Regra} & \textbf{Valores esperados} & \textbf{Iguais} & \textbf{Diferentes} \\
@@ -39,12 +40,10 @@ A comparação entre o código em Python e os valores esperados foi realizada po
 02 -- valor da linha de custo & 23 & 23 & 0 \\
 03 -- total previsto & 2 & 2 & 0 \\
 04 -- total realizado & 2 & 2 & 0 \\
-\midrule
 Total & 41 & 41 & 0 \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora, com base na saída do script de comparação.
+\end{elemento}
 \end{table}
 
 Nas regras 02, 03 e 04, os textos em reais gerados pelo código também foram idênticos aos da tabela de resultados esperados. Na regra 01, a lista de anos apareceu na mesma ordem da fórmula, do maior para o menor.
@@ -56,31 +55,31 @@ Além disso, os 45 testes escritos pelo agente foram aprovados (Apêndice~\ref{a
 
 As duas conversões registraram dúvidas sobre as fórmulas. A primeira as anotou no registro da conversão, e a segunda, no arquivo de dúvidas. O Quadro~\ref{quad:duvidas} apresenta os pontos que apareceram nas duas.
 
-\begin{table}[htb]
+\begin{quadro}[htb]
 \centering
 \caption{Pontos registrados nas duas conversões}
 \label{quad:duvidas}
 \small
+\begin{elemento}{Fonte: elaborado pela autora, com base no registro da primeira conversão e no arquivo de dúvidas da segunda.}
 \begin{tabular}{>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{3.4cm}}
 \toprule
 \textbf{Ponto} & \textbf{Regras} & \textbf{Como foi registrado} \\
 \midrule
-A diária nacional é multiplicada pela quantidade de pessoas na regra 3, mas não na regra 2 & 2 e 3 & Nas duas conversões \\
-A diária excluída é usada pela regra 2 e ignorada pela regra 3 & 2 e 3 & Nas duas conversões \\
-A regra 2 não filtra as linhas excluídas & 2 & Nas duas conversões \\
-A regra 3 soma todos os campos da linha, sem olhar o tipo de custo & 3 & Nas duas conversões \\
-O ``-'' da função \texttt{Coalesce} nunca aparece & 4 & Nas duas conversões \\
-A comparação com ``US\$'' é exata & 3 & Nas duas conversões \\
-O que fazer quando o valor convertido está vazio & 2 & Nas duas conversões, com decisões diferentes \\
+A diária nacional é multiplicada pela quantidade de pessoas na regra 03, mas não na regra 02 & 02 e 03 & Nas duas conversões \\
+A diária excluída é usada pela regra 02 e ignorada pela regra 03 & 02 e 03 & Nas duas conversões \\
+A regra 02 não filtra as linhas excluídas & 02 & Nas duas conversões \\
+A regra 03 soma todos os campos da linha, sem olhar o tipo de custo & 03 & Nas duas conversões \\
+O ``-'' da função \texttt{Coalesce} nunca aparece & 04 & Nas duas conversões \\
+A comparação com ``US\$'' é exata & 03 & Nas duas conversões \\
+O que fazer quando o valor convertido está vazio & 02 & Nas duas conversões, com decisões diferentes \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora, com base no registro da primeira conversão e no arquivo de dúvidas da segunda.
-\end{table}
+\end{elemento}
+\end{quadro}
 
 Nos casos testados, esses pontos apareceram tanto na conversão em que o agente tinha acesso aos resultados esperados quanto na que não tinha. Isso sugere que eles vêm das fórmulas, e não da forma como o agente foi conduzido em uma das rodadas.
 
-Houve também pontos registrados em apenas uma das conversões. Só a primeira apontou que a função \texttt{Year()} pode depender do fuso horário, que a coluna do ano se chama \texttt{Value} por causa da função \texttt{Distinct} e que não ficou claro a qual lista pertence o campo \texttt{ID} nos filtros da regra 3. Só a segunda apontou que a comparação de texto dos status é exata, que um evento sem data de início causa erro e que a ordem dos casos na descrição da regra 2 é diferente da ordem na fórmula.
+Houve também pontos registrados em apenas uma das conversões. Só a primeira apontou que a função \texttt{Year()} pode depender do fuso horário, que a coluna do ano se chama \texttt{Value} por causa da função \texttt{Distinct} e que não ficou claro a qual lista pertence o campo \texttt{ID} nos filtros da regra 03. Só a segunda apontou que a comparação de texto dos status é exata, que um evento sem data de início causa erro e que a ordem dos casos na descrição da regra 02 é diferente da ordem na fórmula.
 
 O caso do valor convertido vazio mostra um limite. Quando a fórmula não diz o que fazer, cada conversão tomou uma decisão: a primeira devolveu o texto ``R\$~'', e a segunda gera um erro. Nenhuma das duas decisões pôde ser confirmada com os dados do estudo, que não têm esse caso.
 
@@ -89,31 +88,31 @@ O caso do valor convertido vazio mostra um limite. Quando a fórmula não diz o 
 
 Mesmo com todos os testes passando, a leitura das fórmulas mostrou comportamentos que não estavam claros na descrição do sistema. Nos casos testados, o código em Python repete esses comportamentos, porque a ideia era ser fiel ao sistema antigo, e não corrigir as regras.
 
-\subsection*{A regra 02 não olha o campo Excluido}
+\subsection{A regra 02 não olha o campo Excluido}
 
 A regra 02 calcula o valor da linha mesmo quando a linha está marcada como excluída. Nos casos testados, o custo 9 está excluído e mesmo assim deu R\$~800,00. Já as regras 01, 03 e 04 deixam os registros excluídos de fora. Ou seja, a regra dos registros excluídos não está em um lugar só, e cada fórmula trata isso de um jeito. Isso se liga ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, que inclui regras espalhadas em vários lugares.
 
-\subsection*{A diária nacional não é multiplicada pelas pessoas}
+\subsection{A diária nacional não é multiplicada pelas pessoas}
 
 Na regra 02, a diária nacional da lista é calculada como quantidade de diárias $\times$ valor da diária, sem multiplicar pela quantidade de pessoas. Nos casos testados, o custo 4 tem 2 pessoas e deu R\$~800,00, que é 2 diárias $\times$ 400. Esse comportamento só aparece quando se lê a fórmula. Por isso, esse ponto foi associado ao desafio das regras escondidas do Quadro~\ref{tab:desafios}.
 
-\subsection*{A diária excluída ainda é usada}
+\subsection{A diária excluída ainda é usada}
 
 A regra 02 busca o valor da diária na lista de diárias sem tirar as que estão excluídas. Nos casos testados, o custo 5 usa uma diária excluída e deu R\$~1.000,00. A regra 03, por outro lado, ignora as diárias excluídas. É o mesmo caso da regra dos excluídos espalhada em várias fórmulas, e por isso esse ponto também foi associado às regras escondidas do Quadro~\ref{tab:desafios}.
 
-\subsection*{O ``-'' da regra 04 nunca aparece}
+\subsection{O ``-'' da regra 04 nunca aparece}
 
 A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', então nunca fica vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 
-\subsection*{De onde vêm os valores convertidos}
+\subsection{De onde vêm os valores convertidos}
 
 Na regra 02, a diária internacional e a inscrição não fazem conta. Elas só mostram dois campos já guardados na linha: \texttt{ValorConvertido} e \texttt{InscricaoConvertida}. Neste estudo, a origem desses valores não foi identificada. Eles podem ser calculados em outra parte do sistema, que não foi vista. Isso parece com o desafio das regras escondidas do Quadro~\ref{tab:desafios}, no qual o agente não percebeu partes vizinhas do sistema. Como a origem dos campos não é conhecida, essa ligação não pôde ser confirmada.
 
-\subsection*{A mesma conta feita de dois jeitos}
+\subsection{A mesma conta feita de dois jeitos}
 
-O valor das linhas de custo aparece em duas fórmulas: na regra 02, linha por linha, e na regra 03, dentro do total. As duas fazem a conta de jeitos diferentes. A regra 03 multiplica a diária nacional pelas pessoas e ignora a diária excluída, e a regra 02 não faz nenhuma das duas coisas. Por isso, em 2026, a parte do evento 1 no total da regra 03 é 6.350, enquanto a soma das linhas desse evento na regra 02, sem o custo 9, é 6.550. Isso se liga ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, porque a mesma regra está em mais de um lugar.
+O valor das linhas de custo aparece em duas fórmulas: na regra 02, linha por linha, e na regra 03, dentro do total. As duas fazem a conta de jeitos diferentes. A regra 03 multiplica a diária nacional pelas pessoas e ignora a diária excluída, e a regra 02 não faz nenhuma das duas coisas. Por isso, em 2026, a parte do evento 1 no total da regra 03 é R\$~6.350,00, enquanto a soma das linhas desse evento na regra 02, sem o custo 9, é R\$~6.550,00. A diferença vem dos custos 4 e 5: na regra 03, o custo 4 soma R\$~800,00 a mais, porque a diária nacional é multiplicada pelas 2 pessoas, e o custo 5 deixa de somar R\$~1.000,00, porque usa uma diária excluída. A conta fica R\$~6.550,00 + R\$~800,00 $-$ R\$~1.000,00 = R\$~6.350,00. Isso se liga ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, porque a mesma regra está em mais de um lugar.
 
-\subsection*{O texto em reais}
+\subsection{O texto em reais}
 
 O app mostra os valores como texto, no formato ``R\$~1.234,56'', que vem da função \texttt{Text()} do Power Fx. O código em Python precisou montar esse mesmo texto. Também ficou uma dúvida: quando a regra 02 não tem resultado, o app parece mostrar só ``R\$'', porque o \texttt{Text()} de um valor vazio dá texto vazio. Esse caso não foi testado. Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 

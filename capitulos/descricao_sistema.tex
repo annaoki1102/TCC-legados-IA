@@ -9,18 +9,18 @@ O uso do sistema começa na tela de exercícios (Figura~\ref{fig:tela-exercicios
 \centering
 \caption{Tela de exercícios do sistema antigo}
 \label{fig:tela-exercicios}
+\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).}
 \includegraphics[width=0.9\textwidth]{figuras/tela_exercicios.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \caption{Tela de solicitações do sistema antigo}
 \label{fig:tela-solicitacoes}
+\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).\par Nota: os valores e os dados que identificam a instituição foram cobertos.}
 \includegraphics[width=\textwidth]{figuras/tela_solicitacoes_corte.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora. Os valores e os dados que identificam a instituição foram cobertos.
+\end{elemento}
 \end{figure}
 
 No total, o aplicativo tem nove telas, mostradas na Figura~\ref{fig:lista-telas}. Além das duas já citadas, há telas para criar uma solicitação, ver pendências, prestar contas, configurar o sistema e fazer três cadastros: áreas requisitantes, permissões e pontos focais. Os dados ficam em dez listas do SharePoint, que funcionam como tabelas de um banco de dados. Três delas importam para as regras estudadas: a de eventos, a de itens de custo e a de diárias nacionais, que se ligam como mostra a Figura~\ref{fig:listas}.
@@ -29,15 +29,16 @@ No total, o aplicativo tem nove telas, mostradas na Figura~\ref{fig:lista-telas}
 \centering
 \caption{Telas do aplicativo}
 \label{fig:lista-telas}
+\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).}
 \includegraphics[width=0.5\textwidth]{figuras/lista_telas.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \caption{Listas do sistema e como se ligam}
 \label{fig:listas}
+\begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tikzpicture}[
     lista/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
                   text width=3cm, minimum height=1.4cm, inner sep=4pt},
@@ -50,11 +51,10 @@ No total, o aplicativo tem nove telas, mostradas na Figura~\ref{fig:lista-telas}
 \draw[liga] (pc) -- node[rotulo, above] {\texttt{ID\_EVENTO}} node[rotulo, below] {vários itens\\por evento} (ev);
 \draw[liga] (pc) -- node[rotulo, above] {\texttt{ID\_Diaria}} node[rotulo, below] {valor da diária} (dn);
 \end{tikzpicture}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
-As regras estudadas não ficam em uma tela ou arquivo próprio. Elas estão em fórmulas, escritas em Power Fx, a linguagem de fórmulas do Power Apps, dentro dos componentes das telas. O Código~\ref{cod:formula-regra03} mostra um exemplo: a fórmula do total previsto de custos dos eventos aprovados de um ano, que é a regra 03. Nela, cada linha de custo soma sete partes, e só lendo a fórmula é possível saber como a conta é feita. O print do editor do Power Apps com a fórmula do custo previsto de cada evento, que aparece na coluna ``R\$ Previsto'', está no Apêndice~\ref{ap:formula-regra03}. A subseção a seguir descreve as quatro regras como foram lidas nas fórmulas.
+As regras estudadas não ficam em uma tela ou arquivo próprio. Elas estão em fórmulas, escritas em Power Fx, a linguagem de fórmulas do Power Apps, dentro dos componentes das telas. O Código~\ref{cod:formula-regra03} mostra um exemplo: a fórmula do total previsto de custos dos eventos aprovados de um ano, que é a regra 03. Nela, cada linha de custo soma sete partes, e só lendo a fórmula é possível saber como a conta é feita. A captura de tela do editor do Power Apps com a fórmula do custo previsto de cada evento, que aparece na coluna ``R\$ Previsto'', está no Apêndice~\ref{ap:formula-regra03}. A subseção a seguir descreve as quatro regras como foram lidas nas fórmulas.
 
 \noindent\begin{minipage}{\textwidth}
 \begin{lstlisting}[caption={Fórmula do total previsto de custos dos eventos aprovados de um ano (regra 03)}, label={cod:formula-regra03}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
@@ -103,7 +103,7 @@ Text(
   "[$-pt-BR]R$ #.##0,00"
 )
 \end{lstlisting}
-\centering\footnotesize Fonte: elaborado pela autora, com base na fórmula copiada do SIS Eventos (arquivo \texttt{estudo-caso/formulas/03\_total\_previsto.txt}).
+\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base na fórmula copiada do SIS Eventos (arquivo \texttt{estudo-caso/formulas/03\_total\_previsto.txt}).
 \end{minipage}
 
 \subsection{Como as quatro regras funcionam}

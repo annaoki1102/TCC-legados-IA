@@ -2,7 +2,7 @@ O capítulo anterior terminou com uma pergunta pouco explorada: o que acontece q
 
 Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA. Cada uma das três tarefas citadas aparece no capítulo. As regras foram descobertas lendo o sistema antigo. Os resultados esperados foram definidos com dados inventados. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
 
-O capítulo segue a ordem em que o trabalho foi feito. A seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema antigo. A~\ref{sec:dados-inventados} e a~\ref{sec:esperados} mostram os dados inventados e como foram obtidos os resultados esperados. A~\ref{sec:uso-agente} descreve o uso do agente, e a~\ref{sec:avaliacao}, a avaliação do resultado.
+O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema antigo. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados inventados e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
 
 \section{Estudo de caso}
 \label{sec:estudo-caso}
@@ -27,6 +27,7 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 \centering
 \caption{Etapas do trabalho}
 \label{fig:etapas}
+\begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tikzpicture}[
     etapa/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
                   text width=2.3cm, minimum height=2.6cm, inner sep=3pt},
@@ -42,8 +43,7 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 \draw[seta] (e3) -- (e4);
 \draw[seta] (e4) -- (e5);
 \end{tikzpicture}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 \section{Por que este sistema e por que só parte dele}
@@ -57,11 +57,12 @@ Mesmo sendo menor que os sistemas dos estudos citados, o SIS Eventos tem muitas 
 
 Com esses critérios, foram planejadas três regras, de dificuldade simples, média e complexa. Uma quarta regra foi acrescentada durante o trabalho. O Quadro~\ref{quad:regras} mostra as quatro. Assim, este trabalho mostra a conversão dessas quatro regras, e não a do sistema inteiro.
 
-\begin{table}[htbp]
+\begin{quadro}[htbp]
 \centering
 \caption{Regras convertidas no estudo de caso}
 \label{quad:regras}
 \small
+\begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tabular}{p{1.2cm}p{7.4cm}p{3.6cm}}
 \toprule
 \textbf{Regra} & \textbf{O que calcula} & \textbf{Dificuldade} \\
@@ -72,9 +73,8 @@ Com esses critérios, foram planejadas três regras, de dificuldade simples, mé
 04 & Total realizado dos eventos aprovados de um ano & Acrescentada durante o trabalho \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
-\end{table}
+\end{elemento}
+\end{quadro}
 
 \input{capitulos/descricao_sistema}
 
@@ -87,11 +87,12 @@ Os dados ficam em três tabelas, que correspondem às três listas do sistema li
 
 Os casos foram escolhidos para passar por cada regra, inclusive pelas situações em que uma regra pode errar. Há eventos de 2025 e de 2026, com todas as situações possíveis de um pedido. Há um evento, uma linha de custo e uma diária marcados como excluídos, para testar o campo \texttt{Excluido}. Aparecem os sete tipos de custo, e a inscrição aparece em reais e em dólar. Há também um evento sem nenhuma linha de custo. Todos os valores são números inteiros. O Quadro~\ref{quad:dados} mostra os eventos por situação.
 
-\begin{table}[htbp]
+\begin{quadro}[htbp]
 \centering
 \caption{O que cada grupo de dados inventados cobre}
 \label{quad:dados}
 \small
+\begin{elemento}{Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/dados/eventos.csv}.}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.4cm}}
 \toprule
 \textbf{Situação do evento} & \textbf{Quantidade de eventos} & \textbf{Anos} & \textbf{Entra nas regras} \\
@@ -107,11 +108,10 @@ Cancelado & 1 & 2025 & 01 \\
 Total & 10 & & \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/dados/eventos.csv}.
-\end{table}
+\end{elemento}
+\end{quadro}
 
-Esses mesmos dados foram usados para obter os resultados esperados, como mostra a seção~\ref{sec:esperados}, e para testar o código em Python. O limite é que dados inventados não têm a irregularidade dos dados reais, como campos em branco ou erros de digitação.
+Esses mesmos dados foram usados para obter os resultados esperados, como mostra a Seção~\ref{sec:esperados}, e para testar o código em Python. O limite é que dados inventados não têm a irregularidade dos dados reais, como campos em branco ou erros de digitação.
 
 % TODO: refazer a 4.5 depois da prática dos testes e da conversão.
 \section{Os resultados esperados}
@@ -119,33 +119,33 @@ Esses mesmos dados foram usados para obter os resultados esperados, como mostra 
 
 Para decidir se o código em Python está certo, é preciso um resultado de referência: o valor que o sistema antigo dá para cada caso. Esse valor é o resultado esperado. Se o código novo for fiel ao sistema antigo, ele deve dar o mesmo número.
 
-Para obter esses valores, as fórmulas das quatro regras foram copiadas do editor do Power Apps e rodadas em um aplicativo de teste, criado só para isso. Nele, os dados inventados foram carregados com os mesmos nomes das listas do sistema, e as fórmulas foram coladas nos controles sem nenhuma mudança. O sistema real e as suas listas não foram usados. Em seguida, a autora anotou o que o aplicativo mostrou, e esses valores foram guardados em uma tabela CSV. Assim, o valor esperado vem do próprio Power Apps, e não de uma conta feita pela autora ou pelo agente.
+Para obter esses valores, as fórmulas das quatro regras foram copiadas do editor do Power Apps e rodadas em um aplicativo de teste, criado só para isso. Nele, os dados inventados foram carregados com os mesmos nomes das listas do sistema, e as fórmulas foram coladas nos controles sem nenhuma mudança. O sistema real e as suas listas não foram usados. Em seguida, a autora anotou o que o aplicativo mostrou, e esses valores foram guardados em uma tabela no formato de valores separados por vírgula (CSV). Assim, o valor esperado vem do próprio Power Apps, e não de uma conta feita pela autora ou pelo agente.
 
-A tabela tem 41 valores: as contagens da regra 01, o valor de cada linha de custo da regra 02 e os totais das regras 03 e 04. O Quadro~\ref{quad:esperados} mostra um trecho. A coluna ``Texto em reais'' foi montada a partir do formato de cada fórmula, porque o aplicativo de teste mostra o valor de outra forma.
+A tabela tem 41 valores: as contagens da regra 01, o valor de cada linha de custo da regra 02 e os totais das regras 03 e 04. A Tabela~\ref{tab:esperados} mostra um trecho. A coluna ``Texto em reais'' foi montada a partir do formato de cada fórmula, porque o aplicativo de teste mostra o valor de outra forma.
 
 Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é o sistema completo, com suas telas e suas listas reais. Por isso, ele mostra que o código em Python reproduz o que as fórmulas calculam nos casos testados, e não que o sistema inteiro foi convertido.
 
 \begin{table}[htbp]
 \centering
 \caption{Trecho da tabela de resultados esperados}
-\label{quad:esperados}
+\label{tab:esperados}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}}
+\begin{elemento}{Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/resultados\_esperados.csv}.\par Nota: a coluna ``Texto em reais'' reproduz o formato do arquivo CSV. Na coluna ``Resultado esperado'', os valores estão com vírgula decimal; no CSV, aparecem com ponto (por exemplo, \texttt{19450.00}).}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}}
 \toprule
 \textbf{Regra} & \textbf{Caso} & \textbf{Resultado esperado} & \textbf{Texto em reais} \\
 \midrule
-01 & ano 2026 - Total & \texttt{7} & 7 \\
-01 & ano 2026 - Aprovado & \texttt{3} & 3 \\
-01 & ano 2025 - Cancelado & \texttt{1} & 1 \\
-02 & custo 1 & \texttt{200.00} & R\$ 200,00 \\
-02 & custo 4 & \texttt{800.00} & R\$ 800,00 \\
-02 & custo 9 & \texttt{800.00} & R\$ 800,00 \\
-03 & ano 2026 & \texttt{19450.00} & R\$ 19.450,00 \\
-04 & ano 2026 & \texttt{20350.00} & R\$ 20.350,00 \\
+01 & ano 2026 - Total & 7 & 7 \\
+01 & ano 2026 - Aprovado & 3 & 3 \\
+01 & ano 2025 - Cancelado & 1 & 1 \\
+02 & custo 1 & 200,00 & R\$ 200,00 \\
+02 & custo 4 & 800,00 & R\$ 800,00 \\
+02 & custo 9 & 800,00 & R\$ 800,00 \\
+03 & ano 2026 & 19.450,00 & R\$ 19.450,00 \\
+04 & ano 2026 & 20.350,00 & R\$ 20.350,00 \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/resultados\_esperados.csv}.
+\end{elemento}
 \end{table}
 
 \section{O uso do agente de IA}
@@ -153,11 +153,12 @@ Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é
 
 A conversão das regras foi realizada duas vezes com o Claude Code, um agente de inteligência artificial capaz de ler arquivos, escrever código e executar comandos no computador. Em ambas, o modelo utilizado foi o Claude Opus 5.5. A segunda conversão foi feita para obter um resultado mais isolado, em que o agente não tinha acesso aos resultados esperados, e para comparar esse resultado com o da primeira. O Quadro~\ref{quad:duas-conversoes} apresenta as diferenças entre as duas.
 
-\begin{table}[htbp]
+\begin{quadro}[htbp]
 \centering
 \caption{Comparação entre as duas conversões}
 \label{quad:duas-conversoes}
 \small
+\begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.3cm}}
 \toprule
  & \textbf{Primeira conversão} & \textbf{Segunda conversão} \\
@@ -171,19 +172,19 @@ Tentativas & Uma por regra & Uma, com os testes executados uma vez \\
 Resultado & 42 de 42 testes aprovados & 45 de 45 testes aprovados \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
-\end{table}
+\end{elemento}
+\end{quadro}
 
 A segunda conversão é a de referência para a verificação e é descrita a seguir. A comparação entre as duas, em especial das dúvidas que cada uma registrou, é apresentada na Seção~\ref{sec:comparacao-conversoes}.
 
 A execução da segunda conversão ocorreu em uma pasta isolada, a fim de que o agente tivesse acesso apenas ao material necessário. O Quadro~\ref{quad:agente-recebeu} apresenta o que foi fornecido ao agente nessa conversão e o que não foi.
 
-\begin{table}[htbp]
+\begin{quadro}[htbp]
 \centering
 \caption{Material fornecido ao agente}
 \label{quad:agente-recebeu}
 \small
+\begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.6cm}}
 \toprule
 \textbf{Fornecido} & \textbf{Não fornecido} \\
@@ -193,9 +194,8 @@ Os três arquivos de dados inventados & O código e os testes da primeira conver
 Um pedido escrito & Os capítulos deste trabalho \\
 \bottomrule
 \end{tabular}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
-\end{table}
+\end{elemento}
+\end{quadro}
 
 O pedido foi redigido de forma objetiva e armazenado em arquivo. Ele solicitava a conversão das regras para Python, com cada regra implementada em uma função e os valores monetários representados pelo tipo Decimal. Esse tipo realiza cálculos com valores em reais sem os erros de arredondamento do número comum. O pedido também orientava que, diante de uma ambiguidade na fórmula, o agente não deveria supor o comportamento, e sim registrar a dúvida em um arquivo. Por fim, determinava que o trabalho fosse restrito à pasta fornecida. A Figura~\ref{fig:agente-processo} apresenta o pedido e as ações do agente em seguida.
 
@@ -203,9 +203,9 @@ O pedido foi redigido de forma objetiva e armazenado em arquivo. Ele solicitava 
 \centering
 \caption{Pedido feito ao agente e ações executadas}
 \label{fig:agente-processo}
+\begin{elemento}{Fonte: captura de tela da autora (2026).}
 \includegraphics[width=\textwidth]{figuras/agente_processo.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 Os comandos executados pelo agente foram registrados no histórico da sessão. Foram sete chamadas ao todo: quatro comandos e três escritas de arquivo. Os comandos listaram o conteúdo da pasta, leram as fórmulas e os dados, leram o pedido e verificaram as versões do Python e do pytest. Nenhuma chamada acessou arquivos fora da pasta fornecida. Em particular, o agente não leu os resultados esperados nem os capítulos deste trabalho. As três escritas produziram o código (333 linhas), os testes (246 linhas) e o arquivo de dúvidas (76 linhas). O trabalho foi concluído em cerca de três minutos. A Figura~\ref{fig:agente-resposta} apresenta a resposta final do agente.
@@ -214,14 +214,14 @@ Os comandos executados pelo agente foram registrados no histórico da sessão. F
 \centering
 \caption{Resposta final do agente}
 \label{fig:agente-resposta}
+\begin{elemento}{Fonte: captura de tela da autora (2026).}
 \includegraphics[width=\textwidth]{figuras/agente_resposta.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 O código resultante contém 20 funções, distribuídas entre as quatro regras. Os 45 testes escritos pelo agente foram aprovados (Apêndice~\ref{ap:pytest}). Os testes foram executados uma única vez pelo agente, e todos foram aprovados na primeira execução, sem necessidade de correção posterior. Como esses testes foram elaborados pelo próprio agente, eles isoladamente não são suficientes para aceitar o código. Por essa razão, a verificação principal foi realizada posteriormente, por meio de um script executado fora da pasta do agente, cujo código e saída foram guardados (Apêndice~\ref{ap:comparacao}). O script comparou o resultado do código novo com os 41 valores esperados descritos na Seção~\ref{sec:esperados}.
 
-O arquivo de dúvidas contém oito itens e três observações. Duas dúvidas alteram valores com os dados inventados. A primeira refere-se à diária nacional, que é multiplicada pela quantidade de pessoas na regra 3, mas não na regra 2. Em consequência, o custo 4 equivale a R\$ 800,00 na regra 2 e entra com R\$ 1.600,00 no total previsto. A segunda refere-se a uma diária excluída: a regra 2 utiliza o valor dessa diária, enquanto a regra 3 a desconsidera. Assim, o custo 5 equivale a R\$ 1.000,00 na regra 2 e entra com R\$ 0,00 no total previsto. As demais dúvidas não alteram valores com esses dados.
+O arquivo de dúvidas contém oito itens e três observações. Duas dúvidas alteram valores com os dados inventados. A primeira refere-se à diária nacional, que é multiplicada pela quantidade de pessoas na regra 03, mas não na regra 02. Em consequência, o custo 4 equivale a R\$ 800,00 na regra 02 e entra com R\$ 1.600,00 no total previsto. A segunda refere-se a uma diária excluída: a regra 02 utiliza o valor dessa diária, enquanto a regra 03 a desconsidera. Assim, o custo 5 equivale a R\$ 1.000,00 na regra 02 e entra com R\$ 0,00 no total previsto. As demais dúvidas não alteram valores com esses dados.
 
 \section{A avaliação}
 \label{sec:avaliacao}

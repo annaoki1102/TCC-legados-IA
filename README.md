@@ -20,7 +20,7 @@ O texto do TCC está em andamento.
 | `capitulos/cap2_*.tex` | Fundamentação teórica: sistemas legados, agentes de IA, verificação e desafios. |
 | `capitulos/proposta.tex` | Metodologia: tipo de pesquisa, dados sintéticos, processamento dos dados e avaliação. |
 | `capitulos/descricao_sistema.tex` | Descrição do sistema atual, incluída na metodologia. |
-| `capitulos/resultados.tex` | Resultados e considerações finais (a escrever depois do estudo de caso). |
+| `capitulos/resultados.tex` | Resultados e discussão (a escrever depois do estudo de caso). |
 | `capitulos/consideracoes_finais.tex` | Conclusão. |
 | `TCC.bib` | Referências bibliográficas (BibTeX). |
 | `images/` | Figuras usadas no texto. |

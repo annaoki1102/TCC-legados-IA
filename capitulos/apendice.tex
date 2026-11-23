@@ -3,11 +3,11 @@
 
 \begin{figure}[htbp]
 \centering
-\caption{Print, no editor do Power Apps, da fórmula do custo previsto de cada evento (coluna R\$ Previsto)}
+\caption{Captura de tela, no editor do Power Apps, da fórmula do custo previsto de cada evento (coluna R\$ Previsto)}
 \label{fig:formula-regra03}
+\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).}
 \includegraphics[width=\textwidth]{figuras/formula_regra03.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 \chapter{Execução dos testes}
@@ -19,9 +19,9 @@ Saída do pytest para o código da segunda conversão: 45 testes aprovados.
 \centering
 \caption{Saída do pytest}
 \label{fig:pytest-v2}
+\begin{elemento}{Fonte: captura de tela da autora (2026).}
 \includegraphics[width=\textwidth]{figuras/figuras-pytest_v2.png}
-\\[2pt]
-\footnotesize Fonte: elaborado pela autora.
+\end{elemento}
 \end{figure}
 
 \chapter{Comparação com os resultados esperados}
@@ -72,7 +72,7 @@ print("total:", sum(x[0] for x in cont.values()), "/", sum(x[1] for x in cont.va
 print("\nVALORES QUE NÃO BATEM:"); [print(" ", f) for f in falhas] or print("  nenhum")
 print("\nTEXTOS DIFERENTES:"); [print(" ", d) for d in difs_texto] or print("  nenhum")
 \end{lstlisting}
-{\centering\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/comparacao\_v2/compara\_v2.py}.\par}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/comparacao\_v2/compara\_v2.py}.\par}
 
 \noindent\begin{minipage}{\textwidth}
 \begin{lstlisting}[caption={Saída do script de comparação}, label={cod:saida-v2}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
@@ -93,5 +93,5 @@ VALORES QUE NÃO BATEM:
 TEXTOS DIFERENTES:
   nenhum
 \end{lstlisting}
-\centering\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/comparacao\_v2/saida.txt}.
+\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/comparacao\_v2/saida.txt}.
 \end{minipage}
