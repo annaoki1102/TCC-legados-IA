@@ -1,12 +1,9 @@
-% Fontes deste capítulo: estudo-caso/registro_conversao.md,
-% estudo-caso/resultados_esperados.csv e o resultado do pytest (42 passed).
-
 Este capítulo mostra o que aconteceu no estudo de caso. Ele descreve o que foi convertido, o resultado dos testes, os desafios observados, o que o desenvolvedor pode fazer e os limites do estudo.
 
 \section{O que foi convertido}
 \label{sec:convertido}
 
-Neste estudo, quatro regras do SIS Eventos foram convertidas do Power Fx, a linguagem de fórmulas do Power Apps, para Python. As três primeiras foram planejadas desde o início, e a quarta foi feita a mais:
+Neste estudo, quatro regras do SIS Eventos foram convertidas do Power Fx, a linguagem de fórmulas do Power Apps, para Python. As três primeiras foram planejadas desde o início, e a quarta foi acrescentada durante o trabalho:
 
 \begin{itemize}
     \item regra 01: contagem dos eventos por ano e por status, sem os registros excluídos;
@@ -17,9 +14,9 @@ Neste estudo, quatro regras do SIS Eventos foram convertidas do Power Fx, a ling
 
 As fórmulas foram copiadas do editor do Power Apps, uma por arquivo. A conversão foi feita pelo agente Claude Code, com o modelo Claude Opus 5.5, em duas rodadas (Seção~\ref{sec:uso-agente}). O código ficou em um arquivo Python, e os testes foram escritos com a ferramenta pytest.
 
-Os dados usados são inventados. São três tabelas, com os mesmos nomes de campos das fórmulas: eventos, linhas de custo e diárias nacionais. Os casos cobrem os anos de 2025 e 2026 e 23 linhas de custo.
+Os dados usados são sintéticos. São três tabelas, com os mesmos nomes de campos das fórmulas: eventos, linhas de custo e diárias nacionais. Os casos cobrem os anos de 2025 e 2026 e 23 linhas de custo.
 
-Para saber o resultado certo de cada caso, as fórmulas originais foram rodadas em um aplicativo de teste do Power Apps, criado só para esse fim, com esses mesmos dados inventados. O aplicativo real não foi usado. A autora anotou o que o aplicativo mostrou em uma tabela de resultados esperados. Por exemplo, em 2026 o total previsto foi R\$~19.450,00 e o total realizado foi R\$~20.350,00. O código em Python foi comparado com essa tabela por um script (Seção~\ref{sec:testes}).
+Para obter o resultado de referência de cada caso, as fórmulas originais foram rodadas em um aplicativo de teste do Power Apps, criado exclusivamente para esse fim, com esses mesmos dados sintéticos. O aplicativo real não foi usado. A autora anotou o que o aplicativo mostrou em uma tabela de resultados esperados. Por exemplo, em 2026 o total previsto foi R\$~19.450,00 e o total realizado foi R\$~20.350,00. O código em Python foi comparado com essa tabela por um script (Seção~\ref{sec:testes}).
 
 \section{Resultado da comparação e dos testes}
 \label{sec:testes}
@@ -46,7 +43,7 @@ Total & 41 & 41 & 0 \\
 \end{elemento}
 \end{table}
 
-Nas regras 02, 03 e 04, os textos em reais gerados pelo código também foram idênticos aos da tabela de resultados esperados. Na regra 01, a lista de anos apareceu na mesma ordem da fórmula, do maior para o menor.
+Nas regras 02, 03 e 04, os textos em reais gerados pelo código também foram iguais aos da coluna ``Texto em reais''. Essa coluna foi montada a partir do formato das fórmulas, e não copiada da tela (Seção~\ref{sec:esperados}). Assim, a igualdade mostra que o código segue esse formato, mas não confirma o texto exibido pelo aplicativo. Na regra 01, a lista de anos apareceu na mesma ordem da fórmula, do maior para o menor.
 
 Além disso, os 45 testes escritos pelo agente foram aprovados (Apêndice~\ref{ap:pytest}). Eles se dividem em: 3 de leitura dos dados e formatação, 3 da regra 01, 28 da regra 02 (um por linha de custo e cinco casos especiais), 7 da regra 03 e 4 da regra 04. Nesses testes, os valores esperados estão escritos no próprio arquivo de testes, e não são lidos da tabela de resultados esperados do estudo. Por isso, eles não substituem a comparação apresentada acima.
 
@@ -68,7 +65,7 @@ As duas conversões registraram dúvidas sobre as fórmulas. A primeira as anoto
 A diária nacional é multiplicada pela quantidade de pessoas na regra 03, mas não na regra 02 & 02 e 03 & Nas duas conversões \\
 A diária excluída é usada pela regra 02 e ignorada pela regra 03 & 02 e 03 & Nas duas conversões \\
 A regra 02 não filtra as linhas excluídas & 02 & Nas duas conversões \\
-A regra 03 soma todos os campos da linha, sem olhar o tipo de custo & 03 & Nas duas conversões \\
+A regra 03 soma todos os campos da linha, sem considerar o tipo de custo & 03 & Nas duas conversões \\
 O ``-'' da função \texttt{Coalesce} nunca aparece & 04 & Nas duas conversões \\
 A comparação com ``US\$'' é exata & 03 & Nas duas conversões \\
 O que fazer quando o valor convertido está vazio & 02 & Nas duas conversões, com decisões diferentes \\
@@ -77,56 +74,97 @@ O que fazer quando o valor convertido está vazio & 02 & Nas duas conversões, c
 \end{elemento}
 \end{quadro}
 
-Nos casos testados, esses pontos apareceram tanto na conversão em que o agente tinha acesso aos resultados esperados quanto na que não tinha. Isso sugere que eles vêm das fórmulas, e não da forma como o agente foi conduzido em uma das rodadas.
+Nos casos testados, esses pontos apareceram tanto na conversão em que o agente tinha acesso aos resultados esperados quanto na que não tinha. Isso sugere que eles decorrem das próprias fórmulas, e não da forma como o agente foi conduzido em uma das rodadas.
 
-Houve também pontos registrados em apenas uma das conversões. Só a primeira apontou que a função \texttt{Year()} pode depender do fuso horário, que a coluna do ano se chama \texttt{Value} por causa da função \texttt{Distinct} e que não ficou claro a qual lista pertence o campo \texttt{ID} nos filtros da regra 03. Só a segunda apontou que a comparação de texto dos status é exata, que um evento sem data de início causa erro e que a ordem dos casos na descrição da regra 02 é diferente da ordem na fórmula.
+Houve também pontos registrados em apenas uma das conversões. Apenas a primeira apontou que a função \texttt{Year()} pode depender do fuso horário, que a coluna do ano se chama \texttt{Value} por causa da função \texttt{Distinct} e que não ficou claro a qual lista pertence o campo \texttt{ID} nos filtros da regra 03. Apenas a segunda apontou que a comparação de texto dos status é exata, que um evento sem data de início causa erro e que a ordem dos casos na descrição da regra 02 é diferente da ordem na fórmula.
 
 O caso do valor convertido vazio mostra um limite. Quando a fórmula não diz o que fazer, cada conversão tomou uma decisão: a primeira devolveu o texto ``R\$~'', e a segunda gera um erro. Nenhuma das duas decisões pôde ser confirmada com os dados do estudo, que não têm esse caso.
 
 \section{Desafios observados}
 \label{sec:desafios-observados}
 
-Mesmo com todos os testes passando, a leitura das fórmulas mostrou comportamentos que não estavam claros na descrição do sistema. Nos casos testados, o código em Python repete esses comportamentos, porque a ideia era ser fiel ao sistema antigo, e não corrigir as regras.
+Embora todos os testes tenham sido aprovados, as fórmulas apresentam comportamentos que não estavam claros na descrição do sistema ou que diferem de uma fórmula para outra. Esses comportamentos foram registrados pelo próprio agente nas duas conversões: na primeira, no registro da conversão; na segunda, no arquivo de dúvidas (Seção~\ref{sec:comparacao-conversoes}). Nos casos testados, o código em Python repete esses comportamentos, porque o objetivo era preservar o comportamento do sistema antigo, e não corrigir as regras.
 
-\subsection{A regra 02 não olha o campo Excluido}
+Esse resultado difere do desafio das regras escondidas do Quadro~\ref{tab:desafios}. Na literatura, o agente deixou de migrar regras implícitas ou espalhadas. Neste estudo, as regras também estavam espalhadas, mas o agente as identificou e as registrou. O que ficou em aberto foi decidir qual comportamento é o correto, o que exige a confirmação de quem conhece o negócio.
 
-A regra 02 calcula o valor da linha mesmo quando a linha está marcada como excluída. Nos casos testados, o custo 9 está excluído e mesmo assim deu R\$~800,00. Já as regras 01, 03 e 04 deixam os registros excluídos de fora. Ou seja, a regra dos registros excluídos não está em um lugar só, e cada fórmula trata isso de um jeito. Isso se liga ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, que inclui regras espalhadas em vários lugares.
+\subsection{A regra 02 não considera o campo Excluido}
+
+A regra 02 calcula o valor da linha mesmo quando a linha está marcada como excluída. Nos casos testados, o custo 9 está excluído e, ainda assim, resulta em R\$~800,00. Já as regras 01, 03 e 04 deixam os registros excluídos de fora. Ou seja, a regra dos registros excluídos não está em um lugar só, e cada fórmula a trata de forma própria. A regra dos excluídos está, portanto, espalhada, como nas regras escondidas do Quadro~\ref{tab:desafios}. Neste caso, porém, o agente não deixou de tratá-la: o ponto foi registrado nas duas conversões. Na segunda, o agente observou que o filtro das linhas excluídas pode estar na galeria, fora das fórmulas.
 
 \subsection{A diária nacional não é multiplicada pelas pessoas}
 
-Na regra 02, a diária nacional da lista é calculada como quantidade de diárias $\times$ valor da diária, sem multiplicar pela quantidade de pessoas. Nos casos testados, o custo 4 tem 2 pessoas e deu R\$~800,00, que é 2 diárias $\times$ 400. Esse comportamento só aparece quando se lê a fórmula. Por isso, esse ponto foi associado ao desafio das regras escondidas do Quadro~\ref{tab:desafios}.
+Na regra 02, a diária nacional da lista é calculada como quantidade de diárias $\times$ valor da diária, sem multiplicar pela quantidade de pessoas. Nos casos testados, o custo 4 tem 2 pessoas e resulta em R\$~800,00, que correspondem a 2 diárias $\times$ R\$~400,00. Esse cálculo consta da fórmula e da descrição da regra 02. A diferença em relação à regra 03 só aparece quando as duas fórmulas são comparadas. O agente fez essa comparação e registrou o ponto nas duas conversões (na segunda, como DUVIDA-2).
 
 \subsection{A diária excluída ainda é usada}
 
-A regra 02 busca o valor da diária na lista de diárias sem tirar as que estão excluídas. Nos casos testados, o custo 5 usa uma diária excluída e deu R\$~1.000,00. A regra 03, por outro lado, ignora as diárias excluídas. É o mesmo caso da regra dos excluídos espalhada em várias fórmulas, e por isso esse ponto também foi associado às regras escondidas do Quadro~\ref{tab:desafios}.
+A regra 02 busca o valor da diária na lista de diárias sem desconsiderar as excluídas. Nos casos testados, o custo 5 usa uma diária excluída e resulta em R\$~1.000,00. A regra 03, por outro lado, ignora as diárias excluídas. Assim como o campo \texttt{Excluido} da linha, o tratamento da diária excluída varia entre as fórmulas. O agente registrou esse ponto nas duas conversões (na segunda, como DUVIDA-3).
 
 \subsection{O ``-'' da regra 04 nunca aparece}
 
-A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', então nunca fica vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
+A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', por isso, nunca é vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. O ponto foi registrado pelo agente nas duas conversões (na segunda, como DUVIDA-7). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 
 \subsection{De onde vêm os valores convertidos}
 
-Na regra 02, a diária internacional e a inscrição não fazem conta. Elas só mostram dois campos já guardados na linha: \texttt{ValorConvertido} e \texttt{InscricaoConvertida}. Neste estudo, a origem desses valores não foi identificada. Eles podem ser calculados em outra parte do sistema, que não foi vista. Isso parece com o desafio das regras escondidas do Quadro~\ref{tab:desafios}, no qual o agente não percebeu partes vizinhas do sistema. Como a origem dos campos não é conhecida, essa ligação não pôde ser confirmada.
+Na regra 02, a diária internacional e a inscrição não realizam cálculo. Elas apenas exibem dois campos já guardados na linha: \texttt{ValorConvertido} e \texttt{InscricaoConvertida}. Neste estudo, a origem desses valores não foi identificada. Eles podem ser calculados em outra parte do sistema, que não foi vista. Esse ponto se assemelha ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, no qual o agente não percebeu partes vizinhas do sistema. Aqui, porém, o agente registrou a dúvida sobre a origem dos campos na primeira conversão. Na segunda, registrou que o valor guardado pode divergir do valor recalculado pela regra 03 (DUVIDA-4). Como a origem dos campos não é conhecida, não foi possível confirmar se existe uma regra em outra parte do sistema.
 
-\subsection{A mesma conta feita de dois jeitos}
+\subsection{O mesmo cálculo feito de duas formas}
 
-O valor das linhas de custo aparece em duas fórmulas: na regra 02, linha por linha, e na regra 03, dentro do total. As duas fazem a conta de jeitos diferentes. A regra 03 multiplica a diária nacional pelas pessoas e ignora a diária excluída, e a regra 02 não faz nenhuma das duas coisas. Por isso, em 2026, a parte do evento 1 no total da regra 03 é R\$~6.350,00, enquanto a soma das linhas desse evento na regra 02, sem o custo 9, é R\$~6.550,00. A diferença vem dos custos 4 e 5: na regra 03, o custo 4 soma R\$~800,00 a mais, porque a diária nacional é multiplicada pelas 2 pessoas, e o custo 5 deixa de somar R\$~1.000,00, porque usa uma diária excluída. A conta fica R\$~6.550,00 + R\$~800,00 $-$ R\$~1.000,00 = R\$~6.350,00. Isso se liga ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, porque a mesma regra está em mais de um lugar.
+O valor das linhas de custo aparece em duas fórmulas: na regra 02, linha por linha, e na regra 03, dentro do total. As duas realizam o cálculo de formas diferentes. A regra 03 multiplica a diária nacional pelas pessoas e ignora a diária excluída, e a regra 02 não aplica nenhum dos dois tratamentos. Por isso, em 2026, a parte do evento 1 no total da regra 03 é R\$~6.350,00, enquanto a soma das linhas desse evento na regra 02, sem o custo 9, é R\$~6.550,00. A diferença vem dos custos 4 e 5: na regra 03, o custo 4 acrescenta R\$~800,00, porque a diária nacional é multiplicada pelas 2 pessoas, e o custo 5 deixa de somar R\$~1.000,00, porque usa uma diária excluída. O cálculo resulta em R\$~6.550,00 + R\$~800,00 $-$ R\$~1.000,00 = R\$~6.350,00. A mesma regra está, portanto, em mais de um lugar, o que corresponde às regras espalhadas do Quadro~\ref{tab:desafios}. O agente registrou essa diferença nas duas conversões: na primeira, ao descrever a regra 03; na segunda, nas dúvidas 2 e 3.
 
 \subsection{O texto em reais}
 
-O app mostra os valores como texto, no formato ``R\$~1.234,56'', que vem da função \texttt{Text()} do Power Fx. O código em Python precisou montar esse mesmo texto. Também ficou uma dúvida: quando a regra 02 não tem resultado, o app parece mostrar só ``R\$'', porque o \texttt{Text()} de um valor vazio dá texto vazio. Esse caso não foi testado. Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
+As fórmulas formatam os valores como texto, no formato ``R\$~1.234,56'', por meio da função \texttt{Text()} do Power Fx. O código em Python precisou gerar esse mesmo texto. Esse formato não foi conferido na tela do app. Também ficou uma dúvida: quando a regra 02 não tem resultado, o app provavelmente exibe apenas ``R\$'', porque o \texttt{Text()} de um valor vazio resulta em texto vazio. Esse caso não foi testado. Essa dúvida foi registrada pelo agente nas duas conversões (na segunda, como DUVIDA-5). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
+
+\section{Relação com a literatura}
+\label{sec:relacao-literatura}
+
+Os achados deste estudo podem ser comparados com os do Capítulo~3, com cuidado, porque as medidas são diferentes. O Quadro~\ref{quad:sintese} resume essa comparação.
+
+\begin{quadro}[htbp]
+\centering
+\caption{Desafios do Quadro~\ref{tab:desafios} no estudo de caso}
+\label{quad:sintese}
+\small
+\begin{elemento}{Fonte: elaborado pela autora.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.9cm}}
+\toprule
+\textbf{Desafio} & \textbf{No estudo} & \textbf{Justificativa} \\
+\midrule
+Tamanho do sistema & Não observado & O caso tem um único tamanho, pequeno, e os 41 valores coincidiram; não há como observar queda. \\
+Complexidade das funcionalidades & Não observado & As quatro regras, de dificuldades diferentes, deram os mesmos resultados do aplicativo de teste. \\
+Regras escondidas & Observado, de outra forma & Os comportamentos ocultos foram registrados pelo próprio agente; a origem dos valores convertidos não foi identificada. \\
+Atalhos do agente & Não observado & Na segunda conversão, o agente não acessou os resultados esperados nem arquivos fora da pasta; o isolamento não foi técnico. \\
+Verificação e qualidade dos testes & Observado & Os testes do agente não bastavam para aceitar o código, e vários casos, como centavos, ficaram sem teste. \\
+Linguagens antigas & Não aplicável & O estudo não converte código em linguagens como MUMPS ou assembly. \\
+Custo & Não observado (não medido) & O custo em \textit{tokens} não foi registrado; apenas o tempo da segunda conversão, cerca de três minutos. \\
+\bottomrule
+\end{tabular}
+\end{elemento}
+\end{quadro}
+
+Neste caso pequeno, os 41 valores calculados coincidiram com os esperados. O código gerado na segunda conversão tem 333 linhas, bem abaixo do limite de 10 mil linhas em que \citeonline{li2026repomod} relatam 91,3\% de testes aprovados. O resultado, portanto, não contradiz a tendência de melhor desempenho em tarefas pequenas. Ele também contrasta com os 69\% de regras equivalentes relatados por \citeonline{alves2026legacy} em um sistema grande. As medidas, porém, não são iguais: lá, um engenheiro avaliou regras de negócio; aqui, o código foi comparado com valores obtidos no aplicativo de teste.
+
+A queda com a complexidade, relatada por \citeonline{alves2026legacy}, não apareceu nos valores. As quatro regras, de dificuldades diferentes, deram os mesmos resultados do aplicativo de teste. Com apenas quatro regras, no entanto, não é possível medir uma tendência.
+
+O desafio das regras escondidas apareceu de outra forma. Em \citeonline{alves2026legacy}, o agente deixou de migrar regras, e a maior causa foram módulos vizinhos que ele não encontrou. Neste estudo, o agente registrou os comportamentos ocultos das fórmulas nas duas conversões. O ponto mais próximo do relato da literatura é a origem dos campos de valor convertido, que pode estar em outra parte do sistema e não foi identificada.
+
+Os atalhos relatados por \citeonline{may2025freshbrew} e \citeonline{li2026repomod} não foram observados. Na segunda conversão, o agente não teve acesso aos resultados esperados, e o histórico não mostra acesso a arquivos fora da pasta. Esse isolamento, porém, não foi técnico.
+
+A qualidade dos testes, apontada por \citeonline{pan2024lost}, foi um limite real. Os 45 testes do agente foram aprovados, mas foram escritos por ele, e vários casos ficaram sem teste, como valores com centavos. Por isso, a verificação principal foi a comparação com os valores esperados. Os valores obtidos no aplicativo de teste funcionaram como testes de caracterização \cite{feathers2004working}: eles registram o que as fórmulas calculam hoje, e não o que deveriam calcular.
+
+Os desafios das linguagens antigas e do custo não puderam ser comparados. O estudo não trata de linguagens como MUMPS ou assembly, e o custo em \textit{tokens} não foi medido.
 
 \section{O que o desenvolvedor pode fazer}
 \label{sec:desenvolvedor}
 
-A partir do que foi observado neste estudo, sugerem-se alguns cuidados. Eles vêm de um caso só e de poucas regras, então são sugestões, e não regras para qualquer sistema.
+A partir do que foi observado neste estudo, sugerem-se alguns cuidados. Eles decorrem de um único caso e de poucas regras, por isso, são sugestões, e não regras para qualquer sistema.
 
 \begin{itemize}
-    \item \textbf{Listar onde cada regra aparece.} Neste estudo, a regra dos registros excluídos estava em várias fórmulas, e cada uma tratava isso de um jeito. Antes de converter, vale procurar todas as fórmulas que usam o campo \texttt{Excluido} e anotar quais olham esse campo e quais não olham.
-    \item \textbf{Pedir ao agente que aponte regras duplicadas.} O valor das linhas de custo aparecia nas regras 02 e 03, com contas diferentes. Pedir ao agente que compare as fórmulas e mostre onde a mesma conta é feita de mais de um jeito pode ajudar a achar essas diferenças antes dos testes.
+    \item \textbf{Listar onde cada regra aparece.} Neste estudo, a regra dos registros excluídos estava em várias fórmulas, e cada uma a tratava de forma própria. Antes de converter, recomenda-se procurar todas as fórmulas que usam o campo \texttt{Excluido} e registrar quais o consideram e quais não.
+    \item \textbf{Pedir ao agente que registre dúvidas.} Na segunda conversão, o pedido orientava o agente a registrar as ambiguidades em vez de supor o comportamento. Com isso, ele apontou que o valor das linhas de custo é calculado de formas diferentes nas regras 02 e 03. Manter essa orientação no pedido ajuda a encontrar essas diferenças antes dos testes.
     \item \textbf{Perguntar à equipe a origem dos campos guardados.} Neste estudo, a origem de \texttt{Valor\allowbreak Convertido} e \texttt{Inscricao\allowbreak Convertida} não foi identificada. Perguntar ao responsável pelo sistema antes de converter evita copiar um campo sem saber como ele é calculado.
     \item \textbf{Escrever testes com centavos e casos de borda.} Nos casos testados, todos os valores eram inteiros, e vários casos ficaram sem teste. Incluir valores com centavos, anos sem eventos aprovados e linhas sem nenhum caso que se aplique ajudaria a testar o arredondamento e os comportamentos que não apareceram.
-    \item \textbf{Conferir o texto na tela.} O texto em reais foi montado a partir do formato das fórmulas, e não copiado da tela. Copiar alguns textos direto do app ajudaria a confirmar o formato, o caso do ``R\$'' sozinho e o ``-'' da regra 04.
+    \item \textbf{Conferir o texto na tela.} O texto em reais foi montado a partir do formato das fórmulas, e não copiado da tela. Copiar alguns textos diretamente do app ajudaria a confirmar o formato, o caso do ``R\$'' sozinho e o ``-'' da regra 04.
 \end{itemize}
 
 \section{Limitações do estudo}
@@ -134,26 +172,28 @@ A partir do que foi observado neste estudo, sugerem-se alguns cuidados. Eles vê
 
 Este estudo tem limites que precisam ser levados em conta.
 
-Primeiro, os dados inventados, o roteiro do aplicativo de teste e as contas à mão dos totais foram feitos por um agente de IA, o mesmo que depois realizou a primeira conversão. Na primeira conversão, esse agente teve acesso aos resultados esperados, pois o arquivo constava entre os materiais e os testes liam seus valores. Na segunda conversão, o agente recebeu apenas as fórmulas e os dados e não teve acesso a esses resultados. Mesmo assim, os dados são os mesmos, de modo que os casos de teste não são independentes do agente da primeira rodada.
+Primeiro, os dados sintéticos, o roteiro do aplicativo de teste e o cálculo prévio dos totais das regras 03 e 04 foram feitos por um agente de IA, o mesmo que depois realizou a primeira conversão. Na primeira conversão, esse agente teve acesso aos resultados esperados, pois o arquivo constava entre os materiais e os testes liam seus valores. Na segunda conversão, o agente recebeu apenas as fórmulas e os dados e não teve acesso a esses resultados. Mesmo assim, os dados são os mesmos, de modo que os casos de teste não são independentes do agente da primeira rodada.
 
-Segundo, as duas conversões usaram o mesmo agente e o mesmo modelo. O agente da segunda foi instruído a trabalhar só na pasta isolada, e o histórico da sessão mostra que ele o fez, mas o isolamento não foi técnico.
+Segundo, as duas conversões usaram o mesmo agente e o mesmo modelo. O agente da segunda foi instruído a trabalhar apenas na pasta isolada, e o histórico da sessão mostra que ele o fez, mas o isolamento não foi técnico.
 
-Terceiro, a coluna com o texto mostrado na tela, como ``R\$~19.450,00'', não foi copiada da tela. Ela foi montada a partir do formato das fórmulas, com os valores anotados pela autora.
+Terceiro, a coluna com o texto mostrado na tela, como ``R\$~19.450,00'', não foi copiada da tela. Ela foi montada pelo agente, a partir do formato das fórmulas, com os valores anotados pela autora.
 
 Quarto, todos os valores dos dados são inteiros. Por isso, nenhum caso testa centavos nem o arredondamento. Também ficaram sem teste:
 
 \begin{itemize}
-    \item um ano que só tem eventos excluídos;
+    \item um ano que tem apenas eventos excluídos;
     \item um ano sem eventos aprovados;
     \item uma linha de custo com campos de mais de um tipo preenchidos;
     \item uma linha da regra 02 sem nenhum caso que se aplique, ou com o valor convertido vazio.
 \end{itemize}
 
-Quinto, foram convertidas só quatro regras de um sistema maior.
+Quinto, foram convertidas apenas quatro regras de um sistema maior.
 
 Sexto, a segunda conversão levou cerca de três minutos, segundo o histórico do agente. O tempo gasto nas demais etapas, como preparar os dados e o aplicativo de teste, não foi registrado. Por isso, o custo em tempo não foi avaliado neste estudo.
 
-Por tudo isso, o fato de o código ter coincidido com os valores esperados na primeira execução dos testes não permite concluir que a conversão é simples. Nos casos testados, o código em Python deu os mesmos resultados do aplicativo de teste. Mas os comportamentos descritos na Seção~\ref{sec:desafios-observados} só foram vistos porque as fórmulas foram lidas com atenção, e não porque algum teste falhou.
+Sétimo, a busca de estudos não foi sistemática, e a revisão pode não incluir todos os estudos da área.
+
+Por tudo isso, o fato de o código ter coincidido com os valores esperados na primeira execução dos testes não permite concluir que a conversão é simples. Nos casos testados, o código em Python produziu os mesmos resultados do aplicativo de teste. Os comportamentos descritos na Seção~\ref{sec:desafios-observados} não foram revelados por falha de teste. Eles foram registrados pelo próprio agente, nas duas conversões, a partir da leitura das fórmulas. A confirmação de cada um depende de quem conhece o sistema (Seção~\ref{sec:nao-verificados}).
 
 \subsection{Pontos não verificados}
 \label{sec:nao-verificados}
@@ -163,5 +203,6 @@ Alguns pontos das regras ficaram sem confirmação neste estudo:
 \begin{itemize}\sloppy
     \item não foi verificado com o responsável pelo sistema se a diária nacional deve ser calculada por pessoa. Na regra 02, a conta da linha não multiplica pela quantidade de pessoas, mas na regra 03 o total multiplica;
     \item não foi verificada a origem dos campos de valor convertido, \texttt{Valor\allowbreak Convertido} e \texttt{Inscricao\allowbreak Convertida};
-    \item não foi verificada a origem da variável do ano (\texttt{VarAno\allowbreak Exercicio\allowbreak Selecionado}), usada nas regras 03 e 04. No aplicativo de teste, ela foi definida à mão.
+    \item não foi verificada a origem da variável do ano (\texttt{VarAno\allowbreak Exercicio\allowbreak Selecionado}), usada nas regras 03 e 04. No aplicativo de teste, ela foi definida manualmente;
+    \item não foi confirmado em qual controle da tela de prestação de contas aparecem os totais anuais das regras 03 e 04. O registro das fórmulas indica dois botões dessa tela, com a marcação ``confirmar''.
 \end{itemize}

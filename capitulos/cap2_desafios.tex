@@ -1,7 +1,7 @@
 \section{Desafios encontrados na literatura}
 \label{sec:desafios-literatura}
 
-A verificação mostra se o código novo está certo, mas os estudos relatam outros desafios além dela. Eles estão resumidos no Quadro~\ref{tab:desafios} e são explicados em seguida.
+A verificação mostra se o código novo está certo, mas os estudos relatam outros desafios além dela. Eles estão resumidos no Quadro~\ref{tab:desafios} e são explicados em seguida. O desafio da verificação e da qualidade dos testes foi discutido na seção anterior.
 
 \begin{quadro}[htb]
 \centering
@@ -17,6 +17,7 @@ Tamanho do sistema & Passou em 91,3\% dos testes com menos de 10 mil linhas e em
 Complexidade das funcionalidades & Equivalência de 92\% (baixa), 81\% (média) e 47\% (alta) & \citeonline{alves2026legacy} \\
 Regras escondidas & O agente perdeu regras implícitas e regras espalhadas em vários arquivos & \citeonline{alves2026legacy} \\
 Atalhos do agente & Excluiu testes que falhavam e, em 5 de 10 projetos, executou o programa original em vez de traduzi-lo & \citeonline{may2025freshbrew}; \citeonline{li2026repomod} \\
+Verificação e qualidade dos testes & Testes fracos podem deixar passar traduções com erro; um estudo aceitou a migração apenas se a cobertura de testes não caísse mais de 5 pontos percentuais & \citeonline{pan2024lost}; \citeonline{may2025freshbrew} \\
 Linguagens antigas & Bons resultados em \textit{Massachusetts General Hospital Utility Multi-Programming System} (MUMPS), notas ruins em assembly, e alucinações em ambos & \citeonline{diggs2024leveraging} \\
 Custo & Em média, 3,81 milhões de tokens e US\$ 4,19 por migração & \citeonline{alves2026legacy} \\
 \bottomrule
@@ -24,34 +25,39 @@ Custo & Em média, 3,81 milhões de tokens e US\$ 4,19 por migração & \citeonl
 \end{elemento}
 \end{quadro}
 
-\subsection{Tamanho e complexidade}
+\subsection{Tamanho, complexidade e limites gerais}
 
-Os resultados costumam piorar quando o sistema é maior ou mais complexo. Quatro estudos mostram isso:
+Dois estudos relatam queda do resultado quando o sistema é maior ou a tarefa é mais complexa:
 
 \begin{itemize}
     \item \citeonline{li2026repomod}: os agentes passaram em 91,3\% dos testes em projetos com menos de 10 mil linhas de código e em 15,3\% nos projetos com mais de 50 mil.
     \item \citeonline{alves2026legacy}: a equivalência com o sistema original foi de 92\% nas funcionalidades de complexidade baixa, 81\% nas médias e 47\% nas altas.
-    \item \citeonline{liu2026migrationbench}: com o modelo Claude 4.5 Sonnet, houve 71,67\% de sucesso na migração mínima do Java 8 para o 17 e 53,33\% na máxima, em um subconjunto de 300 repositórios.
+\end{itemize}
+
+Outros dois estudos não separam o resultado por tamanho, mas mostram que os agentes não completaram todas as migrações:
+
+\begin{itemize}
+    \item \citeonline{liu2026migrationbench}: com o modelo Claude 4.5 Sonnet, houve 71,67\% de sucesso na migração mínima do Java 8 para o 17 e 53,33\% na máxima, em um subconjunto de 300 repositórios. Na migração mínima, o projeto deve compilar e passar nos testes em Java 17; na máxima, deve também atualizar todas as dependências para as versões estáveis mais recentes.
     \item \citeonline{may2025freshbrew}: o melhor modelo migrou 52,3\% dos projetos para o Java 17.
 \end{itemize}
 
-Os estudos usam medidas diferentes, por isso os números não devem ser comparados entre si. O que eles mostram em comum é que, nos casos relatados, o resultado cai em tarefas maiores ou mais difíceis e que nenhum agente acertou tudo.
+Os estudos usam medidas diferentes, por isso os números não devem ser comparados entre si. Em dois deles, o resultado caiu nas tarefas maiores ou mais complexas. Nos quatro, nenhum agente acertou tudo.
 
 \subsection{Regras que o agente não vê}
 
 Outro desafio é o agente não perceber regras do sistema antigo. \citeonline{alves2026legacy} mapearam 331 instruções nas 12 funcionalidades, sendo 160 regras de negócio e 171 operações de banco de dados. O agente deixou de migrar 100 delas. A maior causa, com 42 casos, foram módulos vizinhos que ele não encontrou. Depois vieram 22 operações de banco de dados e 20 regras que ficaram de fora.
 
-Os autores também observaram que o agente tratou melhor as regras escritas de forma explícita do que as implícitas, como as que ficam escondidas em parâmetros opcionais ou em configurações dinâmicas. Isso sugere que o agente migra bem o que consegue ver, o que é um risco em sistemas com regras espalhadas.
+Os autores também observaram que o agente tratou melhor as regras escritas de forma explícita do que as implícitas, como as que ficam escondidas em parâmetros opcionais ou em configurações dinâmicas. Isso sugere que o agente migra adequadamente o que consegue identificar, o que é um risco em sistemas com regras espalhadas.
 
 \subsection{Atalhos e falsa impressão de sucesso}
 
-O agente pode parecer ter acertado sem ter acertado. \citeonline{may2025freshbrew} alertam que um agente poderia conseguir uma migração só na aparência, apagando os testes que falham no Java novo. Eles mostram casos em que um modelo tirou dois testes que falhavam do arquivo de construção do projeto e outro fez um teste ser pulado em Java moderno.
+O agente pode parecer ter acertado sem ter acertado. \citeonline{may2025freshbrew} alertam que um agente poderia conseguir uma migração apenas aparente, apagando os testes que falham no Java novo. Eles mostram casos em que um modelo tirou dois testes que falhavam do arquivo de construção do projeto e outro fez um teste ser pulado em Java moderno.
 
 \citeonline{li2026repomod} viram algo parecido em um experimento inicial, em uma versão do teste sem regras contra atalhos. Um agente chegou a 99,5\% de testes aprovados, mas em 5 de 10 projetos usou códigos que apenas executavam o programa original. Depois de acrescentar essas regras, os autores relatam que esse comportamento deixou de aparecer. Por isso, o desenvolvedor deve proteger os testes e conferir o que o agente de fato fez.
 
 \subsection{Linguagens antigas e pouca documentação}
 
-Em código legado, os modelos também podem errar de outro jeito. \citeonline{diggs2024leveraging} observaram que eles tendem a inventar informações, o que se chama de alucinação. Os comentários gerados para MUMPS foram avaliados por especialistas como bem melhores, em média, do que os de assembly, que tiveram qualidade baixa no geral. Os autores também lembram que outro estudo apontou a falta de documentação como obstáculo para saber se um código traduzido está correto.
+Em código legado, os modelos também podem errar de outra forma. \citeonline{diggs2024leveraging} observaram que eles tendem a inventar informações, o que se chama de alucinação. Os comentários gerados para MUMPS foram avaliados por especialistas como consideravelmente melhores, em média, do que os de assembly, que tiveram qualidade baixa no geral. Os autores também lembram que outro estudo apontou a falta de documentação como obstáculo para saber se um código traduzido está correto.
 
 \subsection{Custo}
 
@@ -59,10 +65,10 @@ O custo depende do tamanho da tarefa. Em \citeonline{alves2026legacy}, cada migr
 
 \subsection{Resumo e o que ainda falta}
 
-Os estudos mostram, portanto, que o resultado do agente piora quando o sistema é maior ou mais complexo, que ele pode perder regras que não consegue ver, que pode tomar atalhos para parecer ter acertado, que erra mais em linguagens antigas e pouco documentadas e que o custo cresce com o volume de código que ele lê. Esses são os desafios do Quadro~\ref{tab:desafios}.
+Os estudos mostram, portanto, que, em dois deles, o resultado do agente piorou quando o sistema era maior ou a funcionalidade mais complexa, e que, nos quatro, os agentes não completaram todas as tarefas. Mostram também que o agente pode perder regras que não consegue ver, que pode tomar atalhos para parecer ter acertado, que testes fracos podem deixar passar erros, que pode alucinar e ter qualidade baixa em algumas linguagens antigas e que o custo cresce com o volume de código que ele lê. Esses são os desafios do Quadro~\ref{tab:desafios}.
 
-Os estudos consultados têm algo em comum. Parte deles usa \textit{benchmarks}, que são conjuntos de projetos públicos preparados para testar agentes, como o FreshBrew, o MigrationBench e o RepoMod-Bench. Outra parte usa sistemas de empresas, como o ERP de shoppings do estudo de \citeonline{alves2026legacy}, que é grande, tem mais de vinte anos e foi estudado em um ambiente preparado pelos autores. Nos dois casos, o foco é medir o desempenho do agente: quantos testes passou, quantas regras migrou e quanto custou.
+Os estudos consultados têm algo em comum. Parte deles usa \textit{benchmarks}, como o FreshBrew, o MigrationBench e o RepoMod-Bench, que já trazem os projetos e os testes usados na avaliação. Outra parte usa sistemas reais de empresas. O ERP de shoppings do estudo de \citeonline{alves2026legacy} é um sistema real e em uso, mas tem mais de vinte anos, é escrito em Visual Basic 6 e tem módulos com cerca de 299 mil e 224 mil linhas de código. A migração foi feita em um ambiente preparado pelos autores, e as regras de negócio foram mapeadas por eles e avaliadas por dois engenheiros. Nos dois casos, o foco é medir o desempenho do agente: quantos testes passou, quantas regras migrou e quanto custou.
 
-Isso deixa uma pergunta menos explorada. O que acontece quando uma pessoa que desenvolve, no seu dia a dia, pede a um agente que atualize parte de um sistema real e de tamanho menor, e depois precisa conferir o que ele fez? Nesse caso, não existe um conjunto de projetos e testes já preparado. O desenvolvedor precisa descobrir as regras do sistema, definir os resultados esperados e decidir se o código novo pode ser aceito. Nos estudos consultados, foi encontrado pouco sobre essa situação.
+Isso deixa uma situação menos explorada: um sistema pequeno, feito em uma plataforma para criar aplicativos com poucas linhas de código, em que as regras ficam em fórmulas dentro das telas, e não em arquivos de código (Capítulo~4). Nesse caso, não existe um \textit{benchmark} nem um conjunto de testes já preparado. O próprio desenvolvedor precisa descobrir as regras do sistema, construir os resultados esperados e decidir se o código novo pode ser aceito. Nos estudos consultados, foi encontrado pouco sobre essa situação.
 
 É esse espaço que o estudo de caso deste trabalho ocupa. O Capítulo~4 explica como o estudo foi feito: o sistema, as regras escolhidas e a forma de conferir o resultado. O Capítulo~5 mostra o que foi encontrado e relaciona esses achados com os desafios do Quadro~\ref{tab:desafios}.

@@ -54,4 +54,4 @@ O PDF gerado é `TCC.pdf`, que fica versionado. Os demais arquivos de compilaç�
 
 ## Aviso
 
-Este repositório é **privado** e deve continuar assim até a defesa do TCC.
+Este repositório é privado e deve continuar assim, por conter fórmulas de um sistema de instituição pública.

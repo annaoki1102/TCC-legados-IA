@@ -19,6 +19,7 @@
     \usepackage{longtable}    % Multi-página
     \usepackage{rotating}     % Paisagem
     \usepackage{booktabs}
+    \def\UrlLeft{}\def\UrlRight{} % NBR 6023:2018: URL sem os sinais < >
 
 %--------------------------------------------
 % Variáveis para preencher com os seus dados
@@ -117,6 +118,14 @@
     \tcc@ttl@addcontentsline{#1}{#2}%
   \fi}
 \makeatother
+
+% Titulos: capitulo 16 pt (30 pt antes, 18 pt depois); secao 14 pt; subsecao 12 pt
+\renewcommand{\ABNTEXchapterfontsize}{\fontsize{16}{20}\selectfont}
+\setlength{\beforechapskip}{30pt}
+\setlength{\afterchapskip}{18pt}
+\renewcommand{\chapterheadstart}{\vspace*{\beforechapskip}}
+\addtolength{\bibitemsep}{-2pt} % espaco entre referencias: 2 pt a menos
+\hypersetup{hidelinks} % links clicaveis, sem caixas coloridas em volta
 
 \begin{document}
 \pagestyle{empty}
@@ -241,7 +250,7 @@ Nelson Mandela
 % -------------------------------
 \newpage
 \begin{resumo2}
-Este trabalho trata da atualização de sistemas legados para novas tecnologias com o uso de agentes de IA para desenvolvimento. O objetivo é identificar os desafios desse uso, do ponto de vista do desenvolvimento. Para isso, foi realizada uma revisão de estudos recentes sobre o tema, e os desafios encontrados foram organizados em categorias. Em seguida, foi conduzido um estudo de caso com um sistema real, feito em Power Apps, no qual quatro regras de negócio foram convertidas para Python com o auxílio de um agente de IA. A conversão foi realizada duas vezes, a segunda em uma pasta isolada, sem acesso do agente aos resultados esperados. Os resultados do código novo foram comparados com os obtidos pelas fórmulas originais, executadas em um aplicativo de teste com dados inventados, e as dúvidas registradas em cada conversão foram analisadas. Por se tratar de poucas regras e de dados inventados, as conclusões se aplicam apenas ao caso estudado.
+Este trabalho investiga os desafios de converter e atualizar sistemas legados para novas tecnologias por meio de agentes de inteligência artificial (IA), do ponto de vista do desenvolvimento. Primeiro, estudos recentes foram reunidos, e os desafios relatados foram organizados em sete categorias. Em seguida, realizou-se um estudo de caso com um sistema real, feito em Power Apps. Quatro regras de negócio foram convertidas para Python por um agente de IA, em duas conversões. Na segunda, o agente trabalhou em uma pasta isolada, sem acesso aos resultados esperados. Esses resultados foram obtidos com a execução das fórmulas originais em um aplicativo de teste, com dados sintéticos. Na segunda conversão, os 41 valores calculados pelo código coincidiram com os esperados, e os 45 testes escritos pelo agente foram aprovados. Nas duas conversões, o agente registrou os comportamentos ocultos das fórmulas, como regras tratadas de forma diferente em fórmulas distintas. Neste caso, a dificuldade não esteve no cálculo, e sim em decidir qual comportamento era o correto e se os testes bastavam para aceitar o código. Como o estudo trata de poucas regras de um único sistema, com dados sintéticos, as conclusões valem apenas para o caso estudado.
 
 \vspace*{20pt}
 \textbf{Palavras-chave:} sistemas legados; modernização de software; agentes de IA; desenvolvimento de software.
@@ -253,7 +262,7 @@ Este trabalho trata da atualização de sistemas legados para novas tecnologias 
 % -------------------------------
 \newpage
 \begin{abstract}
-This work addresses the update of legacy systems to new technologies using AI development agents. The objective is to identify the challenges of this use from a development perspective. To do so, a review of recent studies on the subject was carried out, and the challenges found were organized into categories. Then, a case study was conducted with a real system built in Power Apps, in which four business rules were converted to Python with the help of an AI agent. The conversion was carried out twice, the second in an isolated folder, without the agent having access to the expected results. The results of the new code were compared with those obtained by the original formulas, run in a test application with made-up data, and the doubts recorded in each conversion were analyzed. Since only a few rules were converted and the data were made up, the conclusions apply only to the case studied.
+This work investigates the challenges of converting and updating legacy systems to new technologies with AI coding agents, from a development perspective. First, recent studies were reviewed, and the reported challenges were organized into seven categories. Then, a case study was conducted with a real system built in Power Apps. Four business rules were converted to Python by an AI coding agent in two conversions. In the second, the agent worked in an isolated folder, without access to the expected results. These results were obtained by running the original formulas in a test application with synthetic data. In the second conversion, all 41 values calculated by the code matched the expected ones, and the 45 tests written by the agent passed. In both conversions, the agent recorded the hidden behaviors of the formulas and the resulting ambiguities, such as rules handled differently in different formulas. In this case, the difficulty was not the calculation itself, but deciding which behavior was correct and whether the tests were sufficient to accept the code. Since the study covers only a few rules of a single system, with synthetic data, the conclusions apply only to the case studied.
 
 \vspace*{20pt}
 \textbf{Keywords:} legacy systems; software modernization; AI agents; software development.

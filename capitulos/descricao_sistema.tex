@@ -1,7 +1,7 @@
 \section{O sistema antigo}
 \label{sec:sistema}
 
-Esta seção apresenta o SIS Eventos pela sua estrutura. Os dados que identificam a instituição foram cobertos nas imagens, porque o que interessa aqui é como o sistema é organizado e onde ficam as regras.
+Esta seção apresenta o SIS Eventos pela sua estrutura, porque o que interessa aqui é como o sistema é organizado e onde ficam as regras. Na tela de solicitações (Figura~\ref{fig:tela-solicitacoes}), o logotipo e as colunas de identificação, de organizador e de valor previsto foram cobertos.
 
 O uso do sistema começa na tela de exercícios (Figura~\ref{fig:tela-exercicios}), onde a pessoa escolhe o ano e vê quantos eventos há em cada situação: Em Aberto, Em Análise, Aprovado, Não Aprovado, Cancelado e Aprovado para ajustes. Ao escolher um ano, o sistema abre a tela de solicitações (Figura~\ref{fig:tela-solicitacoes}), que lista os eventos pedidos, com a data, o tipo de evento, o local e o custo previsto de cada um. Esse custo vem da soma dos itens de custo de cada evento, como diárias, inscrição, passagem e seguro de viagem.
 
@@ -18,7 +18,7 @@ O uso do sistema começa na tela de exercícios (Figura~\ref{fig:tela-exercicios
 \centering
 \caption{Tela de solicitações do sistema antigo}
 \label{fig:tela-solicitacoes}
-\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).\par Nota: os valores e os dados que identificam a instituição foram cobertos.}
+\begin{elemento}{Fonte: SIS Eventos, captura de tela da autora (2026).\par Nota: o logotipo e as colunas ``Identificação'', ``Organizador'' e ``R\$ Previsto'' foram cobertos.}
 \includegraphics[width=\textwidth]{figuras/tela_solicitacoes_corte.png}
 \end{elemento}
 \end{figure}
@@ -54,8 +54,9 @@ No total, o aplicativo tem nove telas, mostradas na Figura~\ref{fig:lista-telas}
 \end{elemento}
 \end{figure}
 
-As regras estudadas não ficam em uma tela ou arquivo próprio. Elas estão em fórmulas, escritas em Power Fx, a linguagem de fórmulas do Power Apps, dentro dos componentes das telas. O Código~\ref{cod:formula-regra03} mostra um exemplo: a fórmula do total previsto de custos dos eventos aprovados de um ano, que é a regra 03. Nela, cada linha de custo soma sete partes, e só lendo a fórmula é possível saber como a conta é feita. A captura de tela do editor do Power Apps com a fórmula do custo previsto de cada evento, que aparece na coluna ``R\$ Previsto'', está no Apêndice~\ref{ap:formula-regra03}. A subseção a seguir descreve as quatro regras como foram lidas nas fórmulas.
+As regras estudadas não ficam em uma tela ou arquivo próprio. Elas estão em fórmulas, escritas em Power Fx, a linguagem de fórmulas do Power Apps, dentro dos componentes das telas. O Código~\ref{cod:formula-regra03} mostra um exemplo: a fórmula do total previsto de custos dos eventos aprovados de um ano, que é a regra 03. Nela, cada linha de custo soma sete partes, e o cálculo só pode ser conhecido pela leitura da fórmula. A mesma soma de sete partes aparece em outra fórmula, que calcula o custo previsto de cada evento e alimenta a coluna ``R\$ Previsto'' da tela de solicitações. A captura dessa outra fórmula está no Apêndice~\ref{ap:formula-regra03}. Ela mostra as mesmas parcelas, aplicadas a um evento por vez. A parte que define quais eventos entram na lista não aparece na captura. A subseção a seguir descreve as quatro regras como foram lidas nas fórmulas.
 
+\clearpage
 \noindent\begin{minipage}{\textwidth}
 \begin{lstlisting}[caption={Fórmula do total previsto de custos dos eventos aprovados de um ano (regra 03)}, label={cod:formula-regra03}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
 Text(
@@ -103,31 +104,31 @@ Text(
   "[$-pt-BR]R$ #.##0,00"
 )
 \end{lstlisting}
-\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base na fórmula copiada do SIS Eventos (arquivo \texttt{estudo-caso/formulas/03\_total\_previsto.txt}).
+\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base na fórmula copiada do SIS Eventos.
 \end{minipage}
 
 \subsection{Como as quatro regras funcionam}
 \label{sec:como-regras}
 
-Esta subseção explica as quatro regras como foram lidas nas fórmulas do sistema. Cada uma tem três partes: para que serve, como é calculada e um exemplo. Os exemplos usam números inventados só para ilustrar. Elas seguem a ordem do Quadro~\ref{quad:regras}, da mais simples à mais complexa.
+Esta subseção explica as quatro regras como foram lidas nas fórmulas do sistema. Cada uma tem três partes: para que serve, como é calculada e um exemplo. Os exemplos usam números hipotéticos, apenas para ilustração. Elas seguem a ordem do Quadro~\ref{quad:regras}, da mais simples à mais complexa.
 
 \textbf{Regra 01: contagem de eventos.} \textit{Para que serve:} a regra 01 alimenta os cartões da tela de exercícios (Figura~\ref{fig:tela-exercicios}), que mostram quantos eventos há em cada ano e em cada situação. \textit{Como é calculada:} ela conta os eventos de cada ano, no total e por status, que é a situação do pedido: Em Aberto, Em Análise, Aprovado, Não Aprovado, Cancelado ou Aprovado para ajustes. Os eventos excluídos não entram na conta. Nas listas do sistema, um registro excluído é marcado com um asterisco (*) no campo \texttt{Excluido}, ou seja, na coluna com esse nome. \textit{Exemplo:} um ano tem 8 registros: 3 Aprovados, 2 Em Aberto, 2 Cancelados e 1 Aprovado marcado como excluído. A regra mostra Total 7, Aprovado 3, Em Aberto 2 e Cancelado 2.
 
-\textbf{Regra 02: valor de cada linha de custo.} \textit{Para que serve:} a previsão de custo de um evento é feita de várias linhas. Cada linha é um gasto, como a passagem, a inscrição ou o seguro. A regra 02 mostra quanto vale cada uma dessas linhas. \textit{Como é calculada:} cada linha tem um tipo, e cada tipo tem a sua própria conta. O sistema testa os tipos na ordem abaixo e usa o primeiro que se aplica à linha. As contas são estas:
+\textbf{Regra 02: valor de cada linha de custo.} \textit{Para que serve:} a previsão de custo de um evento é feita de várias linhas. Cada linha é um gasto, como a passagem, a inscrição ou o seguro. A regra 02 mostra quanto vale cada uma dessas linhas. \textit{Como é calculada:} cada linha tem um tipo, e cada tipo tem o seu próprio cálculo. O sistema testa os tipos na ordem abaixo e usa o primeiro que se aplica à linha. As contas são estas:
 
 \begin{itemize}
     \item \textbf{Seguro viagem:} o valor do seguro vezes o número de pessoas.
-    \item \textbf{Diária internacional:} o sistema não faz conta. Ele usa um valor já convertido para reais, que está guardado na própria linha.
+    \item \textbf{Diária internacional:} o sistema não realiza cálculo. Ele usa um valor já convertido para reais, que está guardado na própria linha.
     \item \textbf{Passagem:} o preço da passagem de uma pessoa vezes o número de pessoas.
-    \item \textbf{Diária de outro cargo:} o número de diárias vezes um valor digitado à mão vezes o número de pessoas.
+    \item \textbf{Diária de outro cargo:} o número de diárias vezes um valor informado manualmente vezes o número de pessoas.
     \item \textbf{Diária nacional:} o número de diárias vezes o valor da diária que está na lista de diárias. A diária é o valor pago por dia de viagem.
     \item \textbf{Inscrição:} também usa o valor já convertido para reais, guardado na linha.
     \item \textbf{Custo complementar:} é um gasto que não se encaixa nos outros tipos, e o valor é o próprio valor da linha.
 \end{itemize}
 
-Um detalhe diferencia a regra 02 da regra 01: ela não olha o campo \texttt{Excluido}. Ela calcula a linha mesmo quando ela está excluída, e usa o valor da diária da lista mesmo quando essa diária está excluída. \textit{Exemplo:} uma linha de passagem para 2 pessoas, com passagem de R\$ 500,00 por pessoa, vale 2 $\times$ 500 = R\$ 1.000,00. Uma linha de 3 diárias nacionais, com diária de R\$ 100,00 na lista, vale 3 $\times$ 100 = R\$ 300,00.
+Um detalhe diferencia a regra 02 da regra 01: ela não considera o campo \texttt{Excluido}. Ela calcula a linha mesmo quando ela está excluída, e usa o valor da diária da lista mesmo quando essa diária está excluída. \textit{Exemplo:} uma linha de passagem para 2 pessoas, com passagem de R\$ 500,00 por pessoa, vale 2 $\times$ 500 = R\$ 1.000,00. Uma linha de 3 diárias nacionais, com diária de R\$ 100,00 na lista, vale 3 $\times$ 100 = R\$ 300,00.
 
-\textbf{Regra 03: total previsto de custos.} \textit{Para que serve:} quando alguém pede para participar de um evento, a instituição precisa saber quanto ele deve custar. A regra 03 calcula isso, e o resultado aparece na coluna ``R\$ Previsto'' da tela de solicitações (Figura~\ref{fig:tela-solicitacoes}). \textit{Como é calculada:} ela considera só os eventos aprovados de um ano e, para cada um, soma as linhas de custo previstas que não foram excluídas. Cada linha soma sete partes:
+\textbf{Regra 03: total previsto de custos.} \textit{Para que serve:} quando se solicita a participação em um evento, a instituição precisa saber quanto ele deve custar. A coluna ``R\$ Previsto'' da tela de solicitações (Figura~\ref{fig:tela-solicitacoes}) mostra esse valor para cada evento. A regra 03 soma o mesmo cálculo para todos os eventos aprovados de um ano. \textit{Como é calculada:} ela considera apenas os eventos aprovados de um ano e, para cada um, soma as linhas de custo previstas que não foram excluídas. Cada linha soma sete partes:
 
 \begin{itemize}
     \item diária de outro cargo: quantidade de diárias $\times$ valor digitado $\times$ quantidade de pessoas;
@@ -139,6 +140,6 @@ Um detalhe diferencia a regra 02 da regra 01: ela não olha o campo \texttt{Excl
     \item passagem: passagem individual $\times$ quantidade de pessoas.
 \end{itemize}
 
-Cada parte é arredondada para duas casas decimais, ou seja, até os centavos, e a conta soma todos os campos da linha, sem olhar o tipo de custo. \textit{Exemplo:} um evento aprovado com 2 pessoas, 3 diárias nacionais de R\$ 100,00 e passagem de R\$ 500,00 por pessoa. As diárias valem 3 $\times$ 100 $\times$ 2 = R\$ 600,00, e as passagens valem 2 $\times$ 500 = R\$ 1.000,00. O custo previsto é R\$ 1.600,00.
+Cada parte é arredondada para duas casas decimais, ou seja, até os centavos, e o cálculo soma todos os campos da linha, sem considerar o tipo de custo. \textit{Exemplo:} um evento aprovado com 2 pessoas, 3 diárias nacionais de R\$ 100,00 e passagem de R\$ 500,00 por pessoa. As diárias valem 3 $\times$ 100 $\times$ 2 = R\$ 600,00, e as passagens valem 2 $\times$ 500 = R\$ 1.000,00. O custo previsto é R\$ 1.600,00.
 
-\textbf{Regra 04: total realizado.} \textit{Para que serve:} depois do evento, a prestação de contas compara o que foi previsto com o que foi de fato gasto, e a regra 04 dá o total gasto. \textit{Como é calculada:} o valor realizado fica no campo \texttt{Realizado}. A regra soma esse campo nas linhas de custo que não foram excluídas, dos eventos aprovados e não excluídos de um ano. As linhas com o campo vazio ficam de fora. \textit{Exemplo:} um evento aprovado tem linhas com realizado de R\$ 400,00 e R\$ 250,00, uma linha excluída de R\$ 100,00 e uma linha sem valor. O total realizado é R\$ 650,00.
+\textbf{Regra 04: total realizado.} \textit{Para que serve:} depois do evento, a prestação de contas compara o que foi previsto com o que foi de fato gasto, e a regra 04 fornece o total gasto. \textit{Como é calculada:} o valor realizado fica no campo \texttt{Realizado}. A regra soma esse campo nas linhas de custo que não foram excluídas, dos eventos aprovados e não excluídos de um ano. As linhas com o campo vazio não entram na soma. \textit{Exemplo:} um evento aprovado tem linhas com realizado de R\$ 400,00 e R\$ 250,00, uma linha excluída de R\$ 100,00 e uma linha sem valor. O total realizado é R\$ 650,00.

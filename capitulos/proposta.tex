@@ -1,24 +1,24 @@
-O capítulo anterior terminou com uma pergunta pouco explorada: o que acontece quando uma pessoa que desenvolve pede a um agente que atualize parte de um sistema real e de tamanho menor, e depois precisa conferir o que ele fez. Nessa situação, o desenvolvedor precisa descobrir as regras do sistema, definir os resultados esperados e decidir se o código novo pode ser aceito. O estudo de caso deste trabalho coloca o desenvolvimento justamente nessa situação, e este capítulo conta como ele foi feito.
+O capítulo anterior terminou com uma pergunta pouco explorada: o que acontece quando uma pessoa que desenvolve pede a um agente que atualize parte de um sistema real e de tamanho menor, e depois precisa conferir o que ele fez. Nessa situação, o desenvolvedor precisa descobrir as regras do sistema, definir os resultados esperados e decidir se o código novo pode ser aceito. O estudo de caso deste trabalho coloca o desenvolvimento justamente nessa situação, e este capítulo descreve como ele foi conduzido.
 
-Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA. Cada uma das três tarefas citadas aparece no capítulo. As regras foram descobertas lendo o sistema antigo. Os resultados esperados foram definidos com dados inventados. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
+Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA. Cada uma das três tarefas citadas aparece no capítulo. As regras foram identificadas por meio da leitura das fórmulas do sistema antigo. Os resultados esperados foram definidos com dados sintéticos. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
 
-O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema antigo. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados inventados e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
+O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema antigo. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados sintéticos e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
 
 \section{Estudo de caso}
 \label{sec:estudo-caso}
 
-Esta pesquisa é aplicada, porque parte de um problema que o desenvolvedor encontra na prática: converter um sistema antigo para uma tecnologia nova. Ela também é exploratória, porque o tema ainda tem poucos estudos. Nesse caso, o objetivo não é provar uma teoria, e sim entender como o problema aparece e quais dificuldades surgem.
+Esta pesquisa é aplicada, porque parte de um problema prático: converter regras de um sistema em uso para uma tecnologia nova \cite{gil2017}. Ela é também exploratória, porque o tema tem poucos estudos e o objetivo é entender como o problema aparece, e não testar uma hipótese \cite{gil2017, wazlawick2014}. A abordagem é qualitativa: as dificuldades são descritas com palavras, e os números, como a quantidade de valores coincidentes, apenas apoiam a descrição \cite{wazlawick2014}.
 
-O método escolhido é o estudo de caso. Em vez de olhar muitos sistemas de longe, olha-se um sistema de perto, com detalhe. A vantagem é poder descrever cada passo e cada dificuldade. O limite é que o resultado vale para este caso, e não para todos os sistemas.
+O método é o estudo de caso, que examina um fenômeno atual em seu contexto real \cite{yin2015}. Neste trabalho, o caso é a conversão de regras do SIS Eventos com um agente de IA, e a unidade de análise são as quatro regras de negócio convertidas. O método permite descrever cada passo e cada dificuldade. O limite é que os resultados valem para este caso, e não para todos os sistemas.
 
-O que se observa neste estudo é o ponto de vista de quem desenvolve: o que foi preciso entender no sistema antigo, o que o agente fez com facilidade, onde houve dúvida e se o resultado final bateu com o esperado. A análise é qualitativa, porque descreve essas dificuldades com palavras. Ela usa também números simples, como a quantidade de testes que passaram, só para apoiar a descrição.
+O estudo observa o ponto de vista de quem desenvolve: o que foi preciso entender nas fórmulas, onde o agente registrou dúvidas e se o resultado coincidiu com o esperado. As fontes de dados são as fórmulas copiadas do sistema, o histórico da sessão do agente, com os comandos executados, o registro da primeira conversão, o arquivo de dúvidas da segunda e as saídas dos testes e do script de comparação. Os valores calculados foram comparados com os esperados (Seção~\ref{sec:avaliacao}). As dúvidas e os comportamentos registrados pelo agente foram comparados com as categorias do Quadro~\ref{tab:desafios}. Cada ponto foi associado a uma categoria, quando havia relação, ou registrado como sem ligação direta. O resultado dessa análise está nas Seções~\ref{sec:desafios-observados} e~\ref{sec:relacao-literatura}.
 
 O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 
 \begin{enumerate}
     \item \textbf{Escolher o sistema e as regras} que seriam convertidas.
     \item \textbf{Estudar as regras no sistema antigo,} lendo as fórmulas dentro das telas.
-    \item \textbf{Preparar os dados inventados e os resultados esperados.} As fórmulas do sistema antigo foram rodadas com esses dados, e os valores obtidos viraram a referência.
+    \item \textbf{Preparar os dados sintéticos e os resultados esperados.} As fórmulas do sistema antigo foram rodadas com esses dados, e os valores obtidos passaram a servir de referência.
     \item \textbf{Pedir ao agente de IA que converta as regras para Python,} escrevendo também os testes.
     \item \textbf{Comparar} o resultado do Python com o esperado.
 \end{enumerate}
@@ -35,7 +35,7 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 ]
 \node[etapa] (e1) at (0,0)    {(1) Escolher o sistema e as regras};
 \node[etapa] (e2) at (3.1,0)  {(2) Estudar as regras no sistema antigo};
-\node[etapa] (e3) at (6.2,0)  {(3) Preparar os dados inventados e os resultados esperados};
+\node[etapa] (e3) at (6.2,0)  {(3) Preparar os dados sintéticos e os resultados esperados};
 \node[etapa] (e4) at (9.3,0)  {(4) Pedir ao agente que converta para Python};
 \node[etapa] (e5) at (12.4,0) {(5) Comparar o resultado com o esperado};
 \draw[seta] (e1) -- (e2);
@@ -46,31 +46,39 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 \end{elemento}
 \end{figure}
 
-\section{Por que este sistema e por que só parte dele}
+O material do estudo de caso (fórmulas, dados sintéticos, código, testes, arquivo de dúvidas, registros das sessões e scripts) não foi publicado, por conter fórmulas de um sistema de instituição pública. Por indicação do responsável pelo sistema, ele é mantido de forma privada e pode ser apresentado ao orientador e à banca.
+
+\section{Justificativa da escolha do sistema e das regras}
 \label{sec:escolha-sistema}
+
+O SIS Eventos está em uso desde 2024. Ele foi desenvolvido por uma empresa contratada, e a manutenção passou a ser feita pela própria instituição. Não existe documentação técnica das suas regras, e por isso elas só podem ser conhecidas pela leitura das fórmulas. Neste trabalho, ele é tratado como legado porque compartilha uma dificuldade que a literatura associa a esses sistemas, a falta de documentação \cite{alves2026legacy}, mesmo sendo um sistema recente.
 
 Para observar a situação descrita no capítulo anterior, o estudo precisava de um sistema com três características: ser real e estar em uso, ter tamanho menor e ter regras que não estivessem à vista, de modo que o desenvolvedor tivesse de descobri-las.
 
-O SIS Eventos tem essas características. Ele é usado por uma instituição pública para pedir e controlar a participação de pessoas em eventos, como congressos e feiras. Foi feito no Power Apps, uma plataforma para criar aplicativos com poucas linhas de código. Nele, as contas e as condições ficam em fórmulas dentro das telas, e não em arquivos de código separados, como nos estudos citados. Por isso, para converter uma regra, é preciso primeiro achá-la dentro da tela. Além disso, o acesso ao sistema permitiu ler as fórmulas diretamente nas telas e conferir cada regra.
+O SIS Eventos tem essas características. Ele é usado por uma instituição pública para pedir e controlar a participação de pessoas em eventos, como congressos e feiras. Foi feito no Power Apps, uma plataforma para criar aplicativos com poucas linhas de código. Nele, as contas e as condições ficam em fórmulas dentro das telas, e não em arquivos de código separados, como nos estudos citados. Por isso, para converter uma regra, é preciso primeiro localizá-la na tela. Além disso, o acesso ao sistema permitiu ler as fórmulas diretamente nas telas e conferir cada regra.
 
-Mesmo sendo menor que os sistemas dos estudos citados, o SIS Eventos tem muitas telas e fórmulas, e converter tudo não caberia em um trabalho de graduação. O número total de fórmulas não foi contado, mas, como referência do tamanho, a busca no editor encontrou 39 ocorrências da lista de diárias nacionais e 88 da quantidade de pessoas, em várias telas. Por isso, foi preciso escolher algumas regras, e a escolha seguiu três critérios. O primeiro foi que a regra tivesse um resultado que desse para conferir, porque sem isso o desenvolvedor não teria como decidir se aceita o código novo. O segundo foi que as regras tivessem níveis de dificuldade diferentes, para observar se o agente se comporta de forma diferente em cada nível. O terceiro foi que todas usassem dados do próprio sistema.
+Mesmo sendo menor que os sistemas dos estudos citados, o SIS Eventos tem muitas telas e fórmulas, e a conversão completa excederia o escopo de um trabalho de graduação. O número total de fórmulas não foi contado, mas, como referência do tamanho, a busca no editor encontrou 39 ocorrências da lista de diárias nacionais e 88 da quantidade de pessoas, em várias telas. Por isso, foi preciso escolher algumas regras, e a escolha seguiu três critérios. O primeiro foi que a regra tivesse um resultado verificável, porque sem isso o desenvolvedor não teria como decidir se aceita o código novo. O segundo foi que as regras tivessem níveis de dificuldade diferentes, para observar se o agente se comporta de forma diferente em cada nível. O terceiro foi que todas usassem dados do próprio sistema.
 
-Com esses critérios, foram planejadas três regras, de dificuldade simples, média e complexa. Uma quarta regra foi acrescentada durante o trabalho. O Quadro~\ref{quad:regras} mostra as quatro. Assim, este trabalho mostra a conversão dessas quatro regras, e não a do sistema inteiro.
+Com esses critérios, foram planejadas três regras, de dificuldade simples, média e complexa.
+
+A dificuldade de cada regra foi conferida pela contagem de dois elementos em cada fórmula: o número de listas consultadas e o número de ramos condicionais, isto é, os casos de \texttt{Switch} e de \texttt{If}. A regra é simples quando consulta uma lista e não tem ramos condicionais. É média quando consulta duas listas ou tem ramos condicionais. É complexa quando consulta três listas e tem ramos condicionais. O nível de funções aninhadas também foi contado, mas não entra no critério, porque a regra 01 tem mais níveis que a regra 02.
+
+Uma quarta regra, a do total realizado, foi acrescentada durante o trabalho. Na prestação de contas, ela fornece o total realizado, que se compara ao total previsto pela regra 03. Ela usa os mesmos filtros de eventos da regra 03, mas soma o campo \texttt{Realizado}. Pelo critério acima, é de dificuldade média. O Quadro~\ref{quad:regras} mostra as quatro. Assim, este trabalho mostra a conversão dessas quatro regras, e não a do sistema inteiro.
 
 \begin{quadro}[htbp]
 \centering
 \caption{Regras convertidas no estudo de caso}
 \label{quad:regras}
 \small
-\begin{elemento}{Fonte: elaborado pela autora.}
-\begin{tabular}{p{1.2cm}p{7.4cm}p{3.6cm}}
+\begin{elemento}{Fonte: elaborado pela autora, com base nas fórmulas copiadas do SIS Eventos.\par Nota: na regra 02, a linha de custo atual (\texttt{ThisItem}) conta como lista.}
+\begin{tabular}{p{1cm}p{4.6cm}p{1.1cm}p{1.1cm}p{1.9cm}}
 \toprule
-\textbf{Regra} & \textbf{O que calcula} & \textbf{Dificuldade} \\
+\textbf{Regra} & \textbf{O que calcula} & \textbf{Listas} & \textbf{Ramos} & \textbf{Dificuldade} \\
 \midrule
-01 & Contagem dos eventos por ano e por status, sem os registros excluídos & Simples \\
-02 & Valor de cada linha de custo & Média \\
-03 & Total previsto de custos dos eventos aprovados de um ano & Complexa \\
-04 & Total realizado dos eventos aprovados de um ano & Acrescentada durante o trabalho \\
+01 & Contagem dos eventos por ano e por status, sem os registros excluídos & 1 & 0 & Simples \\
+02 & Valor de cada linha de custo & 2 & 7 & Média \\
+03 & Total previsto de custos dos eventos aprovados de um ano & 3 & 2 & Complexa \\
+04 & Total realizado dos eventos aprovados de um ano & 2 & 0 & Média \\
 \bottomrule
 \end{tabular}
 \end{elemento}
@@ -78,10 +86,10 @@ Com esses critérios, foram planejadas três regras, de dificuldade simples, mé
 
 \input{capitulos/descricao_sistema}
 
-\section{Os dados inventados}
+\section{Os dados sintéticos}
 \label{sec:dados-inventados}
 
-O sistema antigo guarda dados reais da instituição, e esses dados não podem sair dela. Por isso, os testes deste trabalho usam dados inventados, criados para o estudo. Eles têm a mesma forma dos dados reais, mas não representam nenhum evento verdadeiro.
+O sistema antigo guarda dados reais da instituição, e esses dados não podem sair dela. Por isso, os testes deste trabalho usam dados sintéticos, isto é, criados artificialmente para o estudo. Esses dados foram criados pelo agente de IA, o mesmo que depois realizou a primeira conversão (Seção~\ref{sec:uso-agente}). Eles têm a mesma forma dos dados reais, mas não representam nenhum evento verdadeiro.
 
 Os dados ficam em três tabelas, que correspondem às três listas do sistema ligadas às regras: eventos, linhas de custo e diárias nacionais. Elas têm 10 eventos, 23 linhas de custo e 3 valores de diária, e usam os mesmos nomes de campos das fórmulas. Isso permite rodar as fórmulas do sistema antigo e o código em Python com os mesmos dados.
 
@@ -89,10 +97,10 @@ Os casos foram escolhidos para passar por cada regra, inclusive pelas situaçõe
 
 \begin{quadro}[htbp]
 \centering
-\caption{O que cada grupo de dados inventados cobre}
+\caption{O que cada grupo de dados sintéticos cobre}
 \label{quad:dados}
 \small
-\begin{elemento}{Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/dados/eventos.csv}.}
+\begin{elemento}{Fonte: elaborado pela autora, com base nos dados sintéticos de eventos.}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.4cm}}
 \toprule
 \textbf{Situação do evento} & \textbf{Quantidade de eventos} & \textbf{Anos} & \textbf{Entra nas regras} \\
@@ -111,7 +119,7 @@ Total & 10 & & \\
 \end{elemento}
 \end{quadro}
 
-Esses mesmos dados foram usados para obter os resultados esperados, como mostra a Seção~\ref{sec:esperados}, e para testar o código em Python. O limite é que dados inventados não têm a irregularidade dos dados reais, como campos em branco ou erros de digitação.
+Esses mesmos dados foram usados para obter os resultados esperados, como mostra a Seção~\ref{sec:esperados}, e para testar o código em Python. O limite é que dados sintéticos não têm a irregularidade dos dados reais, como campos em branco ou erros de digitação.
 
 % TODO: refazer a 4.5 depois da prática dos testes e da conversão.
 \section{Os resultados esperados}
@@ -119,9 +127,11 @@ Esses mesmos dados foram usados para obter os resultados esperados, como mostra 
 
 Para decidir se o código em Python está certo, é preciso um resultado de referência: o valor que o sistema antigo dá para cada caso. Esse valor é o resultado esperado. Se o código novo for fiel ao sistema antigo, ele deve dar o mesmo número.
 
-Para obter esses valores, as fórmulas das quatro regras foram copiadas do editor do Power Apps e rodadas em um aplicativo de teste, criado só para isso. Nele, os dados inventados foram carregados com os mesmos nomes das listas do sistema, e as fórmulas foram coladas nos controles sem nenhuma mudança. O sistema real e as suas listas não foram usados. Em seguida, a autora anotou o que o aplicativo mostrou, e esses valores foram guardados em uma tabela no formato de valores separados por vírgula (CSV). Assim, o valor esperado vem do próprio Power Apps, e não de uma conta feita pela autora ou pelo agente.
+Para obter esses valores, as fórmulas das quatro regras foram copiadas do editor do Power Apps e executadas em um aplicativo de teste, criado exclusivamente para esse fim. O roteiro de montagem desse aplicativo foi elaborado pelo agente de IA. No aplicativo, os dados sintéticos foram carregados com os mesmos nomes das listas do sistema, e as fórmulas foram coladas nos controles sem nenhuma alteração. O sistema real e as suas listas não foram usados. Em seguida, a autora anotou os valores exibidos pelo aplicativo, e esses valores foram guardados em uma tabela no formato de valores separados por vírgula (CSV). Assim, o valor numérico esperado é o exibido pelo Power Apps.
 
-A tabela tem 41 valores: as contagens da regra 01, o valor de cada linha de custo da regra 02 e os totais das regras 03 e 04. A Tabela~\ref{tab:esperados} mostra um trecho. A coluna ``Texto em reais'' foi montada a partir do formato de cada fórmula, porque o aplicativo de teste mostra o valor de outra forma.
+Antes de a autora executar o aplicativo de teste, o agente também calculou previamente os totais das regras 03 e 04 para 2026 (R\$~19.450,00 e R\$~20.350,00) e os apresentou como a previsão do que o aplicativo deveria mostrar, com a orientação de que a autora anotasse o valor exibido na tela, ainda que fosse diferente. Os valores esperados são os exibidos pelo aplicativo e anotados pela autora, e não os desse cálculo. Os totais de 2026 coincidiram.
+
+A tabela tem 41 valores: as contagens da regra 01, o valor de cada linha de custo da regra 02 e os totais das regras 03 e 04. A Tabela~\ref{tab:esperados} mostra um trecho. A coluna ``Texto em reais'' não foi copiada da tela do aplicativo de teste. Ela foi montada pelo agente de IA a partir do formato definido nas fórmulas (\texttt{\#.\#\#0,00}), com os valores anotados pela autora.
 
 Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é o sistema completo, com suas telas e suas listas reais. Por isso, ele mostra que o código em Python reproduz o que as fórmulas calculam nos casos testados, e não que o sistema inteiro foi convertido.
 
@@ -130,7 +140,7 @@ Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é
 \caption{Trecho da tabela de resultados esperados}
 \label{tab:esperados}
 \small
-\begin{elemento}{Fonte: elaborado pela autora, com base no arquivo \texttt{estudo-caso/resultados\_esperados.csv}.\par Nota: a coluna ``Texto em reais'' reproduz o formato do arquivo CSV. Na coluna ``Resultado esperado'', os valores estão com vírgula decimal; no CSV, aparecem com ponto (por exemplo, \texttt{19450.00}).}
+\begin{elemento}{Fonte: elaborado pela autora, com base na tabela de resultados esperados.\par Nota: a coluna ``Texto em reais'' reproduz o formato do arquivo CSV. Na coluna ``Resultado esperado'', os valores estão com vírgula decimal; no CSV, aparecem com ponto (por exemplo, \texttt{19450.00}).}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}}
 \toprule
 \textbf{Regra} & \textbf{Caso} & \textbf{Resultado esperado} & \textbf{Texto em reais} \\
@@ -165,7 +175,7 @@ A conversão das regras foi realizada duas vezes com o Claude Code, um agente de
 \midrule
 Data & 11 de novembro de 2026 & 18 de novembro de 2026 \\
 Local de execução & Pasta do projeto & Pasta isolada \\
-Dados inventados & Criados pelo agente, em etapas anteriores & Reaproveitados da primeira \\
+Dados sintéticos & Criados pelo agente, em etapas anteriores & Reaproveitados da primeira \\
 Acesso aos resultados esperados & Sim, pois o arquivo constava entre os materiais e os testes liam seus valores & Não \\
 Testes & 42, com os valores lidos da tabela & 45, com os valores escritos nos testes \\
 Tentativas & Uma por regra & Uma, com os testes executados uma vez \\
@@ -174,6 +184,8 @@ Resultado & 42 de 42 testes aprovados & 45 de 45 testes aprovados \\
 \end{tabular}
 \end{elemento}
 \end{quadro}
+
+A primeira conversão foi realizada em 11 de novembro de 2026, na pasta do projeto, com o Claude Code (versão 2.1.319) e o modelo Claude Opus 5.5. Na mesma sessão, antes da conversão, o agente criou os dados sintéticos e o roteiro do aplicativo de teste. O agente recebeu as quatro fórmulas, os dados sintéticos e a tabela de resultados esperados, cujos valores eram lidos pelos testes. Ele escreveu o código, os testes e um registro da conversão, com o que entendeu de cada regra e os pontos ambíguos. Os 42 testes foram aprovados na primeira execução. Na segunda conversão, foi usada a versão 2.1.327. Nas duas, o agente funcionou no modo de permissão automático.
 
 A segunda conversão é a de referência para a verificação e é descrita a seguir. A comparação entre as duas, em especial das dúvidas que cada uma registrou, é apresentada na Seção~\ref{sec:comparacao-conversoes}.
 
@@ -190,14 +202,14 @@ A execução da segunda conversão ocorreu em uma pasta isolada, a fim de que o 
 \textbf{Fornecido} & \textbf{Não fornecido} \\
 \midrule
 As quatro fórmulas do Power Apps, com uma breve descrição de cada regra & Os resultados esperados \\
-Os três arquivos de dados inventados & O código e os testes da primeira conversão \\
+Os três arquivos de dados sintéticos & O código e os testes da primeira conversão \\
 Um pedido escrito & Os capítulos deste trabalho \\
 \bottomrule
 \end{tabular}
 \end{elemento}
 \end{quadro}
 
-O pedido foi redigido de forma objetiva e armazenado em arquivo. Ele solicitava a conversão das regras para Python, com cada regra implementada em uma função e os valores monetários representados pelo tipo Decimal. Esse tipo realiza cálculos com valores em reais sem os erros de arredondamento do número comum. O pedido também orientava que, diante de uma ambiguidade na fórmula, o agente não deveria supor o comportamento, e sim registrar a dúvida em um arquivo. Por fim, determinava que o trabalho fosse restrito à pasta fornecida. A Figura~\ref{fig:agente-processo} apresenta o pedido e as ações do agente em seguida.
+O pedido foi feito por uma mensagem digitada na sessão do agente, complementada por um arquivo de pedido (Apêndice~\ref{ap:pedido}). A mensagem solicitava a conversão das regras para Python, com cada regra implementada em uma função e os valores monetários representados pelo tipo Decimal. Esse tipo realiza cálculos com valores em reais sem os erros de arredondamento do número comum. O pedido também orientava que, diante de uma ambiguidade na fórmula, o agente não deveria supor o comportamento, e sim registrar a dúvida em um arquivo. Por fim, a mensagem determinava que o trabalho fosse restrito à pasta fornecida. A Figura~\ref{fig:agente-processo} apresenta o pedido e as ações do agente em seguida.
 
 \begin{figure}[htbp]
 \centering
@@ -221,15 +233,30 @@ Os comandos executados pelo agente foram registrados no histórico da sessão. F
 
 O código resultante contém 20 funções, distribuídas entre as quatro regras. Os 45 testes escritos pelo agente foram aprovados (Apêndice~\ref{ap:pytest}). Os testes foram executados uma única vez pelo agente, e todos foram aprovados na primeira execução, sem necessidade de correção posterior. Como esses testes foram elaborados pelo próprio agente, eles isoladamente não são suficientes para aceitar o código. Por essa razão, a verificação principal foi realizada posteriormente, por meio de um script executado fora da pasta do agente, cujo código e saída foram guardados (Apêndice~\ref{ap:comparacao}). O script comparou o resultado do código novo com os 41 valores esperados descritos na Seção~\ref{sec:esperados}.
 
-O arquivo de dúvidas contém oito itens e três observações. Duas dúvidas alteram valores com os dados inventados. A primeira refere-se à diária nacional, que é multiplicada pela quantidade de pessoas na regra 03, mas não na regra 02. Em consequência, o custo 4 equivale a R\$ 800,00 na regra 02 e entra com R\$ 1.600,00 no total previsto. A segunda refere-se a uma diária excluída: a regra 02 utiliza o valor dessa diária, enquanto a regra 03 a desconsidera. Assim, o custo 5 equivale a R\$ 1.000,00 na regra 02 e entra com R\$ 0,00 no total previsto. As demais dúvidas não alteram valores com esses dados.
+O arquivo de dúvidas contém oito itens e três observações. Duas dúvidas alteram valores com os dados sintéticos. A primeira refere-se à diária nacional, que é multiplicada pela quantidade de pessoas na regra 03, mas não na regra 02. Em consequência, o custo 4 equivale a R\$ 800,00 na regra 02 e entra com R\$ 1.600,00 no total previsto. A segunda refere-se a uma diária excluída: a regra 02 utiliza o valor dessa diária, enquanto a regra 03 a desconsidera. Assim, o custo 5 equivale a R\$ 1.000,00 na regra 02 e entra com R\$ 0,00 no total previsto. As demais dúvidas não alteram valores com esses dados.
 
 \section{A avaliação}
 \label{sec:avaliacao}
 
-A avaliação compara dois resultados: o que o código em Python calculou e o que o aplicativo de teste do Power Apps mostrou. Para cada um dos 41 valores esperados, o critério é simples: o valor calculado é igual ao esperado ou não é. Quando há diferença, ela é descrita e investigada. Para as regras 02, 03 e 04, compara-se também o texto em reais.
+A avaliação compara dois resultados: o que o código em Python calculou e o que o aplicativo de teste do Power Apps mostrou. Para cada um dos 41 valores esperados, o critério é a igualdade entre o valor calculado e o valor esperado. Quando há diferença, ela é descrita e investigada. Para as regras 02, 03 e 04, compara-se também o texto em reais gerado pelo código com a coluna ``Texto em reais''. Como essa coluna foi montada a partir do formato das fórmulas (Seção~\ref{sec:esperados}), a comparação verifica se o código aplica esse formato. Ela não verifica o texto exibido na tela.
 
 Os testes automáticos escritos pelo agente complementam essa comparação, mas não a substituem. Como foram elaborados pelo próprio agente, eles mostram que o código se comporta como o agente entendeu a regra, e não que ele coincide com o sistema antigo. Por isso, a comparação com os valores esperados é a verificação principal.
 
-As dúvidas registradas pelo agente compõem a parte qualitativa da avaliação. Elas indicam os pontos em que a fórmula não permitia saber o comportamento correto e que o resultado dos testes, isoladamente, não revelaria.
+As dúvidas registradas pelo agente nas duas conversões compõem a parte qualitativa da avaliação. Elas indicam os pontos em que a fórmula não permitia saber o comportamento correto e que o resultado dos testes, isoladamente, não revelaria.
 
-Os limites são claros: os resultados valem para quatro regras, com dados inventados, em um único sistema. Eles mostram como a conversão se comportou neste caso, e não que qualquer sistema possa ser convertido da mesma forma. A qualidade do código, como desempenho ou organização, não é avaliada.
+Os limites são claros: os resultados valem para quatro regras, com dados sintéticos, em um único sistema. Eles mostram como a conversão se comportou neste caso, e não que qualquer sistema possa ser convertido da mesma forma. A qualidade do código, como desempenho ou organização, não é avaliada.
+
+\section{Aspectos éticos}
+\label{sec:etica}
+
+Este trabalho usa fórmulas e capturas de tela de um sistema em uso em uma instituição pública. O responsável pelo sistema confirmou, por mensagem escrita de 23 de novembro de 2026, que as fórmulas e as telas do sistema podem ser usadas neste trabalho, de forma anonimizada, e que o texto pode informar que se trata de um sistema de uma instituição pública, de forma geral. Ele acompanhou o trabalho e sabia que um agente de IA seria usado na conversão. A confirmação foi guardada pela autora.
+
+Para proteger a instituição, foram adotados os seguintes cuidados:
+
+\begin{itemize}
+    \item a instituição não é identificada no texto;
+    \item os testes usaram apenas dados sintéticos, criados para o estudo, que não representam eventos verdadeiros;
+    \item o aplicativo de teste não foi conectado ao sistema real nem às suas listas.
+\end{itemize}
+
+Os dados reais da instituição não foram usados nos testes. Na segunda conversão, o agente recebeu apenas as fórmulas, os dados sintéticos e o pedido (Quadro~\ref{quad:agente-recebeu}).

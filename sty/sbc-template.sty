@@ -62,9 +62,9 @@
 % Acerta a Seção
 % --------------------------------------------------------
 % NBR 6024: seção secundária em CAIXA ALTA, sem negrito
-\titleformat{\section}[block]{\normalfont}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\section}[block]{\normalfont\fontsize{14}{17}\selectfont}{\thesection}{1em}{\MakeUppercase}
 % NBR 6024: seção terciária em minúsculas, com negrito
-\titleformat{\subsection}[block]{\normalfont\sffamily\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsection}[block]{\normalfont\sffamily\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \renewcommand{\listfigurename}{LISTA DE FIGURAS} % Personalize o título da lista de figuras
 
@@ -216,6 +216,7 @@
 	showtabs=false,
 	tabsize=3,
 	literate=%
+	{à}{{\`a}}1
 	{á}{{\'a}}1
 	{é}{{\'e}}1
 	{í}{{\'i}}1
@@ -225,6 +226,7 @@
 	{ã}{{\~a}}1
 	{õ}{{\~o}}1
 	{ç}{{\c{c}}}1          
+	{À}{{\`A}}1
 	{Á}{{\'A}}1
 	{É}{{\'E}}1
 	{Í}{{\'I}}1
