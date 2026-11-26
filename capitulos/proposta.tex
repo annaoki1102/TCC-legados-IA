@@ -13,7 +13,7 @@ O método é o estudo de caso, que examina um fenômeno atual em seu contexto re
 
 O estudo observa o ponto de vista de quem desenvolve: o que foi preciso entender nas fórmulas, onde o agente registrou dúvidas e se o resultado coincidiu com o esperado. As fontes de dados são as fórmulas copiadas do sistema, o histórico da sessão do agente, com os comandos executados, o registro da primeira conversão, o arquivo de dúvidas da segunda e as saídas dos testes e do script de comparação. Os valores calculados foram comparados com os esperados (Seção~\ref{sec:avaliacao}). As dúvidas e os comportamentos registrados pelo agente foram comparados com as categorias do Quadro~\ref{tab:desafios}. Cada ponto foi associado a uma categoria, quando havia relação, ou registrado como sem ligação direta. O resultado dessa análise está nas Seções~\ref{sec:desafios-observados} e~\ref{sec:relacao-literatura}.
 
-O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
+O estudo de caso seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 
 \begin{enumerate}
     \item \textbf{Escolher o sistema e as regras} que seriam convertidas.
@@ -25,7 +25,7 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 
 \begin{figure}[htbp]
 \centering
-\caption{Etapas do trabalho}
+\caption{Etapas do estudo de caso}
 \label{fig:etapas}
 \begin{elemento}{Fonte: elaborado pela autora.}
 \begin{tikzpicture}[
@@ -46,12 +46,21 @@ O trabalho seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 \end{elemento}
 \end{figure}
 
-O material do estudo de caso (fórmulas, dados sintéticos, código, testes, arquivo de dúvidas, registros das sessões e scripts) não foi publicado, por conter fórmulas de um sistema de instituição pública. Por indicação do responsável pelo sistema, ele é mantido de forma privada e pode ser apresentado ao orientador e à banca.
+O material do estudo de caso (fórmulas, dados sintéticos, código, testes, arquivo de dúvidas, registros das sessões e scripts) está reunido em um repositório privado\footnote{Repositório: \url{https://github.com/annaoki1102/TCC-legados-IA}. Acesso restrito. Acesso em: 26 nov. 2026.}, e não foi publicado, por conter fórmulas de um sistema de instituição pública. Por indicação do responsável pelo sistema, o acesso é restrito ao orientador e à banca.
 
 \section{Justificativa da escolha do sistema e das regras}
 \label{sec:escolha-sistema}
 
-O SIS Eventos está em uso desde 2024. Ele foi desenvolvido por uma empresa contratada, e a manutenção passou a ser feita pela própria instituição. Não existe documentação técnica das suas regras, e por isso elas só podem ser conhecidas pela leitura das fórmulas. Neste trabalho, ele é tratado como legado porque compartilha uma dificuldade que a literatura associa a esses sistemas, a falta de documentação \cite{alves2026legacy}, mesmo sendo um sistema recente.
+O SIS Eventos está em uso desde 2024. Neste trabalho, ele é tratado como legado com base nos critérios apresentados na Introdução, mesmo sendo um sistema recente:
+
+\begin{itemize}
+    \item dependência: o sistema faz parte do trabalho diário da instituição (Seção~\ref{sec:sistema});
+    \item manutenção: foi desenvolvido por uma empresa contratada, e a manutenção passou a ser feita pela própria instituição;
+    \item tecnologia: o critério não se aplica, porque o Power Apps é uma plataforma atual;
+    \item documentação: não existe documentação técnica das suas regras, característica comum dos sistemas legados \cite{bisbal1999legacy}, e por isso elas só podem ser conhecidas pela leitura das fórmulas.
+\end{itemize}
+
+Assim, o que aproxima o SIS Eventos dos sistemas legados não é a idade nem a tecnologia, mas o fato de que as regras só estão nas fórmulas, sem documentação que as descreva.
 
 Para observar a situação descrita no capítulo anterior, o estudo precisava de um sistema com três características: ser real e estar em uso, ter tamanho menor e ter regras que não estivessem à vista, de modo que o desenvolvedor tivesse de descobri-las.
 

@@ -32,3 +32,9 @@ Thumbs.db
 
 # Arquivos de trabalho (versões novas antes de aplicar)
 novos/
+
+# Listas geradas pelo LaTeX e arquivos do Python
+*.lol
+*.loq
+__pycache__/
+.pytest_cache/
