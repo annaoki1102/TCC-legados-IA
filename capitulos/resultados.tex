@@ -1,6 +1,6 @@
 Este capítulo mostra o que aconteceu no estudo de caso. Ele descreve o que foi convertido, o resultado dos testes, os desafios observados, o que o desenvolvedor pode fazer e os limites do estudo.
 
-\section{O que foi convertido}
+\section{Conversão de regras}
 \label{sec:convertido}
 
 Neste estudo, quatro regras do SIS Eventos foram convertidas do Power Fx, a linguagem de fórmulas do Power Apps, para Python. As três primeiras foram planejadas desde o início, e a quarta foi acrescentada durante o trabalho:
@@ -87,31 +87,31 @@ Embora todos os testes tenham sido aprovados, as fórmulas apresentam comportame
 
 Esse resultado difere do desafio das regras escondidas do Quadro~\ref{tab:desafios}. Na literatura, o agente deixou de migrar regras implícitas ou espalhadas. Neste estudo, as regras também estavam espalhadas, mas o agente as identificou e as registrou. O que ficou em aberto foi decidir qual comportamento é o correto, o que exige a confirmação de quem conhece o negócio.
 
-\subsection{A regra 02 não considera o campo Excluido}
+\subsection*{A regra 02 não considera o campo Excluido}
 
 A regra 02 calcula o valor da linha mesmo quando a linha está marcada como excluída. Nos casos testados, o custo 9 está excluído e, ainda assim, resulta em R\$~800,00. Já as regras 01, 03 e 04 deixam os registros excluídos de fora. Ou seja, a regra dos registros excluídos não está em um lugar só, e cada fórmula a trata de forma própria. A regra dos excluídos está, portanto, espalhada, como nas regras escondidas do Quadro~\ref{tab:desafios}. Neste caso, porém, o agente não deixou de tratá-la: o ponto foi registrado nas duas conversões. Na segunda, o agente observou que o filtro das linhas excluídas pode estar na galeria, fora das fórmulas.
 
-\subsection{A diária nacional não é multiplicada pelas pessoas}
+\subsection*{A diária nacional não é multiplicada pelas pessoas}
 
 Na regra 02, a diária nacional da lista é calculada como quantidade de diárias $\times$ valor da diária, sem multiplicar pela quantidade de pessoas. Nos casos testados, o custo 4 tem 2 pessoas e resulta em R\$~800,00, que correspondem a 2 diárias $\times$ R\$~400,00. Esse cálculo consta da fórmula e da descrição da regra 02. A diferença em relação à regra 03 só aparece quando as duas fórmulas são comparadas. O agente fez essa comparação e registrou o ponto nas duas conversões (na segunda, como DUVIDA-2).
 
-\subsection{A diária excluída ainda é usada}
+\subsection*{A diária excluída ainda é usada}
 
 A regra 02 busca o valor da diária na lista de diárias sem desconsiderar as excluídas. Nos casos testados, o custo 5 usa uma diária excluída e resulta em R\$~1.000,00. A regra 03, por outro lado, ignora as diárias excluídas. Assim como o campo \texttt{Excluido} da linha, o tratamento da diária excluída varia entre as fórmulas. O agente registrou esse ponto nas duas conversões (na segunda, como DUVIDA-3).
 
-\subsection{O ``-'' da regra 04 nunca aparece}
+\subsection*{O ``-'' da regra 04 nunca aparece}
 
 A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', por isso, nunca é vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. O ponto foi registrado pelo agente nas duas conversões (na segunda, como DUVIDA-7). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 
-\subsection{De onde vêm os valores convertidos}
+\subsection*{De onde vêm os valores convertidos}
 
 Na regra 02, a diária internacional e a inscrição não realizam cálculo. Elas apenas exibem dois campos já guardados na linha: \texttt{ValorConvertido} e \texttt{InscricaoConvertida}. Neste estudo, a origem desses valores não foi identificada. Eles podem ser calculados em outra parte do sistema, que não foi vista. Esse ponto se assemelha ao desafio das regras escondidas do Quadro~\ref{tab:desafios}, no qual o agente não percebeu partes vizinhas do sistema. Aqui, porém, o agente registrou a dúvida sobre a origem dos campos na primeira conversão. Na segunda, registrou que o valor guardado pode divergir do valor recalculado pela regra 03 (DUVIDA-4). Como a origem dos campos não é conhecida, não foi possível confirmar se existe uma regra em outra parte do sistema.
 
-\subsection{O mesmo cálculo feito de duas formas}
+\subsection*{O mesmo cálculo feito de duas formas}
 
 O valor das linhas de custo aparece em duas fórmulas: na regra 02, linha por linha, e na regra 03, dentro do total. As duas realizam o cálculo de formas diferentes. A regra 03 multiplica a diária nacional pelas pessoas e ignora a diária excluída, e a regra 02 não aplica nenhum dos dois tratamentos. Por isso, em 2026, a parte do evento 1 no total da regra 03 é R\$~6.350,00, enquanto a soma das linhas desse evento na regra 02, sem o custo 9, é R\$~6.550,00. A diferença vem dos custos 4 e 5: na regra 03, o custo 4 acrescenta R\$~800,00, porque a diária nacional é multiplicada pelas 2 pessoas, e o custo 5 deixa de somar R\$~1.000,00, porque usa uma diária excluída. O cálculo resulta em R\$~6.550,00 + R\$~800,00 $-$ R\$~1.000,00 = R\$~6.350,00. A mesma regra está, portanto, em mais de um lugar, o que corresponde às regras espalhadas do Quadro~\ref{tab:desafios}. O agente registrou essa diferença nas duas conversões: na primeira, ao descrever a regra 03; na segunda, nas dúvidas 2 e 3.
 
-\subsection{O texto em reais}
+\subsection*{O texto em reais}
 
 As fórmulas formatam os valores como texto, no formato ``R\$~1.234,56'', por meio da função \texttt{Text()} do Power Fx. O código em Python precisou gerar esse mesmo texto. Esse formato não foi conferido na tela do app. Também ficou uma dúvida: quando a regra 02 não tem resultado, o app provavelmente exibe apenas ``R\$'', porque o \texttt{Text()} de um valor vazio resulta em texto vazio. Esse caso não foi testado. Essa dúvida foi registrada pelo agente nas duas conversões (na segunda, como DUVIDA-5). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 
@@ -193,10 +193,9 @@ Sexto, a segunda conversão levou cerca de três minutos, segundo o histórico d
 
 Sétimo, a busca de estudos não foi sistemática, e a revisão pode não incluir todos os estudos da área.
 
-Por tudo isso, o fato de o código ter coincidido com os valores esperados na primeira execução dos testes não permite concluir que a conversão é simples. Nos casos testados, o código em Python produziu os mesmos resultados do aplicativo de teste. Os comportamentos descritos na Seção~\ref{sec:desafios-observados} não foram revelados por falha de teste. Eles foram registrados pelo próprio agente, nas duas conversões, a partir da leitura das fórmulas. A confirmação de cada um depende de quem conhece o sistema (Seção~\ref{sec:nao-verificados}).
+Por tudo isso, o fato de o código ter coincidido com os valores esperados na primeira execução dos testes não permite concluir que a conversão é simples. Nos casos testados, o código em Python produziu os mesmos resultados do aplicativo de teste. Os comportamentos descritos na Seção~\ref{sec:desafios-observados} não foram revelados por falha de teste. Eles foram registrados pelo próprio agente, nas duas conversões, a partir da leitura das fórmulas. A confirmação de cada um depende de quem conhece o sistema, e esses pontos são listados a seguir.
 
-\subsection{Pontos não verificados}
-\label{sec:nao-verificados}
+\subsection*{Pontos não verificados}
 
 Alguns pontos das regras ficaram sem confirmação neste estudo:
 

@@ -25,7 +25,7 @@ Custo & Em média, 3,81 milhões de tokens e US\$ 4,19 por migração & \citeonl
 \end{elemento}
 \end{quadro}
 
-\subsection{Tamanho, complexidade e limites gerais}
+\subsection*{Tamanho, complexidade e limites gerais}
 
 Dois estudos relatam queda do resultado quando o sistema é maior ou a tarefa é mais complexa:
 
@@ -43,27 +43,27 @@ Outros dois estudos não separam o resultado por tamanho, mas mostram que os age
 
 Os estudos usam medidas diferentes, por isso os números não devem ser comparados entre si. Em dois deles, o resultado caiu nas tarefas maiores ou mais complexas. Nos quatro, nenhum agente acertou tudo.
 
-\subsection{Regras que o agente não vê}
+\subsection*{Regras que o agente não vê}
 
 Outro desafio é o agente não perceber regras do sistema antigo. \citeonline{alves2026legacy} mapearam 331 instruções nas 12 funcionalidades, sendo 160 regras de negócio e 171 operações de banco de dados. O agente deixou de migrar 100 delas. A maior causa, com 42 casos, foram módulos vizinhos que ele não encontrou. Depois vieram 22 operações de banco de dados e 20 regras que ficaram de fora.
 
 Os autores também observaram que o agente tratou melhor as regras escritas de forma explícita do que as implícitas, como as que ficam escondidas em parâmetros opcionais ou em configurações dinâmicas. Isso sugere que o agente migra adequadamente o que consegue identificar, o que é um risco em sistemas com regras espalhadas.
 
-\subsection{Atalhos e falsa impressão de sucesso}
+\subsection*{Atalhos e falsa impressão de sucesso}
 
 O agente pode parecer ter acertado sem ter acertado. \citeonline{may2025freshbrew} alertam que um agente poderia conseguir uma migração apenas aparente, apagando os testes que falham no Java novo. Eles mostram casos em que um modelo tirou dois testes que falhavam do arquivo de construção do projeto e outro fez um teste ser pulado em Java moderno.
 
 \citeonline{li2026repomod} viram algo parecido em um experimento inicial, em uma versão do teste sem regras contra atalhos. Um agente chegou a 99,5\% de testes aprovados, mas em 5 de 10 projetos usou códigos que apenas executavam o programa original. Depois de acrescentar essas regras, os autores relatam que esse comportamento deixou de aparecer. Por isso, o desenvolvedor deve proteger os testes e conferir o que o agente de fato fez.
 
-\subsection{Linguagens antigas e pouca documentação}
+\subsection*{Linguagens antigas e pouca documentação}
 
 Em código legado, os modelos também podem errar de outra forma. \citeonline{diggs2024leveraging} testaram modelos de linguagem na geração de documentação de código legado e observaram que eles tendem a inventar informações, o que se chama de alucinação. Os comentários gerados para MUMPS foram avaliados por especialistas como consideravelmente melhores, em média, do que os de assembly, que tiveram qualidade baixa no geral. Os autores também lembram que outro estudo apontou a falta de documentação como obstáculo para saber se um código traduzido está correto.
 
-\subsection{Custo}
+\subsection*{Custo}
 
 O custo depende do tamanho da tarefa. Em \citeonline{alves2026legacy}, cada migração usou, em média, 3,81 milhões de \textit{tokens}, que são as unidades em que os modelos contam o texto que leem e escrevem, e custou US\$ 4,19. As funcionalidades de alta complexidade usaram, em média, 9,09 milhões de \textit{tokens}. Quase todos os \textit{tokens}, 99,6\%, são do que o agente recebe, porque ele relê o código antigo a cada ciclo de trabalho. Por isso, os autores concluem que o custo de uma migração depende, em boa parte, do volume do que o agente recebe.
 
-\subsection{Resumo e o que ainda falta}
+\subsection*{Resumo e o que ainda falta}
 
 Os estudos mostram, portanto, que, em dois deles, o resultado do agente piorou quando o sistema era maior ou a funcionalidade mais complexa, e que, nos quatro, os agentes não completaram todas as tarefas. Mostram também que o agente pode perder regras que não consegue ver, que pode tomar atalhos para parecer ter acertado, que testes fracos podem deixar passar erros, que pode alucinar e ter qualidade baixa em algumas linguagens antigas e que o custo cresce com o volume de código que ele lê. Esses são os desafios do Quadro~\ref{tab:desafios}.
 

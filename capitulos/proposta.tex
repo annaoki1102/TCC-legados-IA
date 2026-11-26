@@ -2,7 +2,7 @@ O capítulo anterior terminou com uma pergunta pouco explorada: o que acontece q
 
 Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA. Cada uma das três tarefas citadas aparece no capítulo. As regras foram identificadas por meio da leitura das fórmulas do sistema antigo. Os resultados esperados foram definidos com dados sintéticos. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
 
-O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema antigo. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados sintéticos e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
+O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema legado. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados sintéticos e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
 
 \section{Estudo de caso}
 \label{sec:estudo-caso}
@@ -17,7 +17,7 @@ O estudo de caso seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
 
 \begin{enumerate}
     \item \textbf{Escolher o sistema e as regras} que seriam convertidas.
-    \item \textbf{Estudar as regras no sistema antigo,} lendo as fórmulas dentro das telas.
+    \item \textbf{Estudar as regras no sistema legado,} lendo as fórmulas dentro das telas.
     \item \textbf{Preparar os dados sintéticos e os resultados esperados.} As fórmulas do sistema antigo foram rodadas com esses dados, e os valores obtidos passaram a servir de referência.
     \item \textbf{Pedir ao agente de IA que converta as regras para Python,} escrevendo também os testes.
     \item \textbf{Comparar} o resultado do Python com o esperado.
@@ -34,7 +34,7 @@ O estudo de caso seguiu cinco etapas, mostradas na Figura~\ref{fig:etapas}:
     seta/.style={-latex, thick}
 ]
 \node[etapa] (e1) at (0,0)    {(1) Escolher o sistema e as regras};
-\node[etapa] (e2) at (3.1,0)  {(2) Estudar as regras no sistema antigo};
+\node[etapa] (e2) at (3.1,0)  {(2) Estudar as regras no sistema legado};
 \node[etapa] (e3) at (6.2,0)  {(3) Preparar os dados sintéticos e os resultados esperados};
 \node[etapa] (e4) at (9.3,0)  {(4) Pedir ao agente que converta para Python};
 \node[etapa] (e5) at (12.4,0) {(5) Comparar o resultado com o esperado};
