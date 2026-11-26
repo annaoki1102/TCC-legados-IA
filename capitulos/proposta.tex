@@ -1,6 +1,6 @@
 O capítulo anterior terminou com uma pergunta pouco explorada: o que acontece quando uma pessoa que desenvolve pede a um agente que atualize parte de um sistema real e de tamanho menor, e depois precisa conferir o que ele fez. Nessa situação, o desenvolvedor precisa descobrir as regras do sistema, definir os resultados esperados e decidir se o código novo pode ser aceito. O estudo de caso deste trabalho coloca o desenvolvimento justamente nessa situação, e este capítulo descreve como ele foi conduzido.
 
-Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA. Cada uma das três tarefas citadas aparece no capítulo. As regras foram identificadas por meio da leitura das fórmulas do sistema antigo. Os resultados esperados foram definidos com dados sintéticos. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
+Um sistema real, feito no Power Apps, teve quatro de suas regras convertidas para Python por um agente de IA \cite{anthropic2026claudecode}. Cada uma das três tarefas citadas aparece no capítulo. As regras foram identificadas por meio da leitura das fórmulas do sistema antigo. Os resultados esperados foram definidos com dados sintéticos. A decisão sobre o código novo veio da comparação entre o que o Python calculou e o que era esperado.
 
 O capítulo segue a ordem em que o trabalho foi feito. A Seção~\ref{sec:estudo-caso} explica o tipo de pesquisa. As Seções~\ref{sec:escolha-sistema} e~\ref{sec:sistema} justificam a escolha do sistema e das regras e apresentam o sistema legado. As Seções~\ref{sec:dados-inventados} e~\ref{sec:esperados} mostram os dados sintéticos e como foram obtidos os resultados esperados. A Seção~\ref{sec:uso-agente} descreve o uso do agente, e a Seção~\ref{sec:avaliacao}, a avaliação do resultado.
 
@@ -170,7 +170,7 @@ Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é
 \section{O uso do agente de IA}
 \label{sec:uso-agente}
 
-A conversão das regras foi realizada duas vezes com o Claude Code, um agente de inteligência artificial capaz de ler arquivos, escrever código e executar comandos no computador. Em ambas, o modelo utilizado foi o Claude Opus 5.5. A segunda conversão foi feita para obter um resultado mais isolado, em que o agente não tinha acesso aos resultados esperados, e para comparar esse resultado com o da primeira. O Quadro~\ref{quad:duas-conversoes} apresenta as diferenças entre as duas.
+A conversão das regras foi realizada duas vezes com o agente de IA, uma ferramenta capaz de ler arquivos, escrever código e executar comandos no computador. Nas duas, foi usado o mesmo modelo de linguagem. A segunda conversão foi feita para obter um resultado mais isolado, em que o agente não tinha acesso aos resultados esperados, e para comparar esse resultado com o da primeira. O Quadro~\ref{quad:duas-conversoes} apresenta as diferenças entre as duas.
 
 \begin{quadro}[htbp]
 \centering
@@ -194,7 +194,7 @@ Resultado & 42 de 42 testes aprovados & 45 de 45 testes aprovados \\
 \end{elemento}
 \end{quadro}
 
-A primeira conversão foi realizada em 11 de novembro de 2026, na pasta do projeto, com o Claude Code (versão 2.1.319) e o modelo Claude Opus 5.5. Na mesma sessão, antes da conversão, o agente criou os dados sintéticos e o roteiro do aplicativo de teste. O agente recebeu as quatro fórmulas, os dados sintéticos e a tabela de resultados esperados, cujos valores eram lidos pelos testes. Ele escreveu o código, os testes e um registro da conversão, com o que entendeu de cada regra e os pontos ambíguos. Os 42 testes foram aprovados na primeira execução. Na segunda conversão, foi usada a versão 2.1.327. Nas duas, o agente funcionou no modo de permissão automático.
+A primeira conversão foi realizada em 11 de novembro de 2026, na pasta do projeto, com a versão 2.1.319 da ferramenta. Na mesma sessão, antes da conversão, o agente criou os dados sintéticos e o roteiro do aplicativo de teste. O agente recebeu as quatro fórmulas, os dados sintéticos e a tabela de resultados esperados, cujos valores eram lidos pelos testes. Ele escreveu o código, os testes e um registro da conversão, com o que entendeu de cada regra e os pontos ambíguos. Os 42 testes foram aprovados na primeira execução. Na segunda conversão, foi usada a versão 2.1.327. Nas duas, o agente funcionou no modo de permissão automático.
 
 A segunda conversão é a de referência para a verificação e é descrita a seguir. A comparação entre as duas, em especial das dúvidas que cada uma registrou, é apresentada na Seção~\ref{sec:comparacao-conversoes}.
 

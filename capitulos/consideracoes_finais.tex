@@ -2,7 +2,7 @@ Este trabalho teve como objetivo relacionar os desafios que a literatura relata 
 
 O primeiro objetivo específico foi atendido no Capítulo~3. Os desafios relatados por estudos recentes foram organizados em sete pontos no Quadro~\ref{tab:desafios}: tamanho do sistema, complexidade das funcionalidades, regras escondidas, atalhos do agente, verificação e qualidade dos testes, linguagens antigas e custo.
 
-O segundo objetivo foi atendido com a conversão de quatro regras do SIS Eventos do Power Fx para Python, com o Claude Code, em duas rodadas. Na segunda, o código ficou com 20 funções e 45 testes. Para o terceiro objetivo, os 41 valores calculados foram comparados com os esperados, obtidos no aplicativo de teste com dados sintéticos, e foram todos iguais. Os textos em reais seguiram o formato das fórmulas.
+O segundo objetivo foi atendido com a conversão de quatro regras do SIS Eventos do Power Fx para Python, com um agente de IA, em duas rodadas. Na segunda, o código ficou com 20 funções e 45 testes. Para o terceiro objetivo, os 41 valores calculados foram comparados com os esperados, obtidos no aplicativo de teste com dados sintéticos, e foram todos iguais. Os textos em reais seguiram o formato das fórmulas.
 
 Mesmo assim, as fórmulas apresentam comportamentos ocultos. A regra 02 não considera o campo de registro excluído, não multiplica a diária nacional pelas pessoas e usa uma diária excluída. O mesmo cálculo aparece nas regras 02 e 03, feito de formas diferentes. Além disso, a origem de dois campos de valor convertido não foi identificada. Esses pontos não foram revelados por falha de teste. Eles foram registrados pelo próprio agente, nas duas conversões, como dúvidas ou comportamentos mantidos.
 
