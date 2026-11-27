@@ -1,7 +1,8 @@
 import sys, csv
 from decimal import Decimal
+from pathlib import Path
 from collections import defaultdict
-BASE = "C:/Users/anna.correa/TCC-legados-IA/estudo-caso"
+BASE = str(Path(__file__).resolve().parents[1])  # pasta estudo-caso, a partir deste script
 sys.path.insert(0, BASE + "/conversao_v2"); import regras as R
 print("regras importado de:", R.__file__)
 ev, cu, di = R.carregar_eventos(), R.carregar_custos(), R.carregar_diarias()
