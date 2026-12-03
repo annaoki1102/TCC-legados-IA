@@ -198,3 +198,18 @@ confirmação de quem conhece o negócio.
   por engano será somada em dobro.
 \end{lstlisting}
 {\noindent\raggedright\footnotesize Fonte: arquivo escrito pelo agente de IA na segunda conversão (2026).\par}
+
+% Apêndices F e G: o título entra pelo pagecommand da primeira página do PDF,
+% para ficar na mesma página (como nos Apêndices A a E). Nas demais páginas,
+% pagecommand={} mantém o estilo do trabalho, com o número no cabeçalho.
+\includepdf[pages=1, scale=0.8, offset=0.25cm -1.2cm,
+  pagecommand={\chapter{Declaração de uso de ferramentas de inteligência artificial}\label{ap:declaracao-ia}}]
+  {apendices/Declaracao_Uso_IA_preenchida.pdf}
+\includepdf[pages=2-, scale=0.9, offset=0.25cm 0cm, pagecommand={}]
+  {apendices/Declaracao_Uso_IA_preenchida.pdf}
+
+\includepdf[pages=1, scale=0.8, offset=0.25cm -1.2cm,
+  pagecommand={\chapter{Relatório de originalidade (SafeAssign)}\label{ap:originalidade}}]
+  {apendices/relatorio_de_originalidade.pdf}
+\includepdf[pages=2-, scale=0.9, offset=0.25cm 0cm, pagecommand={}]
+  {apendices/relatorio_de_originalidade.pdf}
