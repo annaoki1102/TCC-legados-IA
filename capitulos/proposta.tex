@@ -51,17 +51,19 @@ O material do estudo de caso (fórmulas, dados sintéticos, código, testes, arq
 \section{Justificativa da escolha do sistema e das regras}
 \label{sec:escolha-sistema}
 
-O SIS Eventos está em uso desde 2024. Neste trabalho, ele é tratado como legado com base nos critérios apresentados na Introdução, mesmo sendo um sistema recente:
+O SIS Eventos está em uso desde 2024. Neste trabalho, ele é tratado como legado mesmo sendo um sistema recente. Isso se justifica pelos critérios apresentados na Introdução, separados em dois grupos.
+
+O primeiro grupo é a obsolescência tecnológica, isto é, o uso de tecnologias que já não acompanham as práticas atuais. Esse critério não se aplica ao SIS Eventos, porque o Power Apps é uma plataforma atual.
+
+O segundo grupo reúne a dependência, a manutenção e a documentação, e é ele que aproxima o SIS Eventos do conceito de sistema legado:
 
 \begin{itemize}
     \item dependência: o sistema faz parte do trabalho diário da instituição (Seção~\ref{sec:sistema});
-    \item manutenção: foi desenvolvido por uma empresa contratada, e a manutenção passou a ser feita pela própria instituição;
-    \item tecnologia: o critério não se aplica, porque o Power Apps é uma plataforma atual;
-    \item documentação: não existe documentação técnica das suas regras, característica comum dos sistemas legados \cite{bisbal1999legacy}, e por isso elas só podem ser conhecidas pela leitura das fórmulas.
+    \item manutenção: o sistema foi desenvolvido por uma empresa contratada, e a manutenção passou a ser feita pela própria instituição. Este trabalho não mostra que a manutenção seja difícil. O que se sabe é a troca de quem a realiza;
+    \item documentação: não existe documentação técnica das suas regras, o que é comum em sistemas legados \cite{bisbal1999legacy}. Por isso, as regras só podem ser conhecidas pela leitura das fórmulas.
 \end{itemize}
 
-Assim, o que aproxima o SIS Eventos dos sistemas legados não é a idade nem a tecnologia, mas o fato de que as regras só estão nas fórmulas, sem documentação que as descreva.
-
+Assim, o que aproxima o SIS Eventos dos sistemas legados não é a idade nem a tecnologia. O enquadramento se apoia principalmente na dependência da instituição e na falta de documentação, de modo que as regras só estão nas fórmulas, sem texto que as descreva.
 Para observar a situação descrita no capítulo anterior, o estudo precisava de um sistema com três características: ser real e estar em uso, ter tamanho menor e ter regras que não estivessem à vista, de modo que o desenvolvedor tivesse de descobri-las.
 
 O SIS Eventos tem essas características. Ele é usado por uma instituição pública para pedir e controlar a participação de pessoas em eventos, como congressos e feiras. Foi feito no Power Apps, uma plataforma para criar aplicativos com poucas linhas de código. Nele, as contas e as condições ficam em fórmulas dentro das telas, e não em arquivos de código separados, como nos estudos citados. Por isso, para converter uma regra, é preciso primeiro localizá-la na tela. Além disso, o acesso ao sistema permitiu ler as fórmulas diretamente nas telas e conferir cada regra.
@@ -142,6 +144,8 @@ Antes de a autora executar o aplicativo de teste, o agente também calculou prev
 A tabela tem 41 valores: as contagens da regra 01, o valor de cada linha de custo da regra 02 e os totais das regras 03 e 04. A Tabela~\ref{tab:esperados} mostra um trecho. A coluna ``Texto em reais'' não foi copiada da tela do aplicativo de teste. Ela foi montada pelo agente de IA a partir do formato definido nas fórmulas (\texttt{\#.\#\#0,00}), com os valores anotados pela autora.
 
 Esse caminho tem um limite. O aplicativo de teste roda as fórmulas, mas não é o sistema completo, com suas telas e suas listas reais. Por isso, ele mostra que o código em Python reproduz o que as fórmulas calculam nos casos testados, e não que o sistema inteiro foi convertido.
+
+Esse limite vale também para o alcance dos 41 valores. Eles cobrem quatro regras de um sistema maior e vêm de um único conjunto de dados sintéticos, todos com valores inteiros. Foram obtidos no aplicativo de teste, que roda as fórmulas, mas não é o sistema completo, e o código foi gerado com o mesmo agente e o mesmo modelo nas duas conversões. Por isso, esses valores mostram que o código reproduz as fórmulas nos casos testados. Eles não mostram que o sistema inteiro foi convertido, nem que o código se comporta do mesmo modo com outros dados. Para ampliar esse alcance, foram feitos três testes adicionais, descritos na Seção~\ref{sec:testes-adicionais}.
 
 \begin{table}[htbp]
 \centering
@@ -246,7 +250,7 @@ O arquivo de dúvidas contém oito itens e três observações. Duas dúvidas al
 \section{A avaliação}
 \label{sec:avaliacao}
 
-A avaliação compara dois resultados: o que o código em Python calculou e o que o aplicativo de teste do Power Apps mostrou. Para cada um dos 41 valores esperados, o critério é a igualdade entre o valor calculado e o valor esperado. Quando há diferença, ela é descrita e investigada. Para as regras 02, 03 e 04, compara-se também o texto em reais gerado pelo código com a coluna ``Texto em reais''. Como essa coluna foi montada a partir do formato das fórmulas (Seção~\ref{sec:esperados}), a comparação verifica se o código aplica esse formato. Ela não verifica o texto exibido na tela.
+A avaliação compara dois resultados: o que o código em Python calculou e o que o aplicativo de teste do Power Apps mostrou. Para cada um dos 41 valores esperados, o critério é a igualdade entre o valor calculado e o valor esperado. Quando há diferença, ela é descrita e investigada. Para as regras 02, 03 e 04, compara-se também o texto em reais gerado pelo código com a coluna ``Texto em reais''. Como essa coluna foi montada a partir do formato das fórmulas (Seção~\ref{sec:esperados}), a comparação verifica se o código aplica esse formato. Ela não verifica o texto exibido na tela. Depois dessa comparação, foram feitos três testes adicionais, com dados e valores esperados novos (Seção~\ref{sec:testes-adicionais}).
 
 Os testes automáticos escritos pelo agente complementam essa comparação, mas não a substituem. Como foram elaborados pelo próprio agente, eles mostram que o código se comporta como o agente entendeu a regra, e não que ele coincide com o sistema antigo. Por isso, a comparação com os valores esperados é a verificação principal.
 

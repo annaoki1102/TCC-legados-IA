@@ -1,0 +1,61 @@
+regras importado de: ../conversao_v2/regras.py
+pasta de dados: dados/
+eventos 14 custos 27 diarias 3
+anos que aparecem na regra 01: [2029, 2028, 2026, 2025]
+
+VALOR POR VALOR (caso | regra | chave | esperado (aplicativo) | obtido (código) | resultado)
+  1 - centavos e arredondamento | 02 | custo 26 | esperado='R$ 10,01' | obtido='R$ 10,01' | COINCIDIU [valor numérico do código: 10.005]
+  1 - centavos e arredondamento | 02 | custo 27 | esperado='R$ 1.000,00' | obtido='R$ 1.000,01' | DIVERGIU [valor numérico do código: 1000.005]
+  1 - centavos e arredondamento | 03 | ano 2029 | esperado='R$ 1.010,02' | obtido='R$ 1.010,02' | COINCIDIU [valor numérico do código: 1010.02]
+  1 - centavos e arredondamento | 04 | ano 2029 | esperado='R$ 1.010,02' | obtido='R$ 1.010,02' | COINCIDIU [valor numérico do código: 1010.02]
+  1 - centavos e arredondamento | 01 | ano 2029 - Total | esperado='1' | obtido='1' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Em Aberto | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Em Análise | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 02 | custo 25 | esperado='R$ 300,00' | obtido='R$ 300,00' | COINCIDIU [valor numérico do código: 300]
+  2 - ano sem eventos aprovados | 03 | ano 2028 | esperado='(vazio)' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  2 - ano sem eventos aprovados | 04 | ano 2028 | esperado='R$' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Total | esperado='2' | obtido='2' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Em Aberto | esperado='1' | obtido='1' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Em Análise | esperado='1' | obtido='1' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  3 - ano só com eventos excluídos | 02 | custo 24 | esperado='R$ 500,00' | obtido='R$ 500,00' | COINCIDIU [valor numérico do código: 500]
+  3 - ano só com eventos excluídos | 03 | ano 2027 | esperado='(vazio)' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  3 - ano só com eventos excluídos | 04 | ano 2027 | esperado='R$' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  3 - ano só com eventos excluídos | 01 | ano 2027 - aparece na lista | esperado='não' | obtido='não' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Total | esperado='7' | obtido='7' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Em Aberto | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Em Análise | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Não Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Aprovado | esperado='3' | obtido='3' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Aprovado para ajustes | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Total | esperado='2' | obtido='2' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Em Aberto | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Em Análise | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Cancelado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 03 | ano 2026 | esperado='R$ 19.450,00' | obtido='R$ 19.450,00' | COINCIDIU [valor numérico do código: 19450.00]
+  4 - conferência de que nada mudou | 04 | ano 2026 | esperado='R$ 20.350,00' | obtido='R$ 20.350,00' | COINCIDIU [valor numérico do código: 20350]
+
+POR REGRA (valor): regra -> batem / não batem
+  01 -> 29 / 0
+  02 -> 3 / 1
+  03 -> 2 / 2
+  04 -> 2 / 2
+total: 36 / 5
+
+VALORES QUE NÃO BATEM:
+  ('1 - centavos e arredondamento', '02', 'custo 27', 'R$ 1.000,00', 'R$ 1.000,01')
+  ('2 - ano sem eventos aprovados', '03', 'ano 2028', '(vazio)', 'R$ 0,00')
+  ('2 - ano sem eventos aprovados', '04', 'ano 2028', 'R$', 'R$ 0,00')
+  ('3 - ano só com eventos excluídos', '03', 'ano 2027', '(vazio)', 'R$ 0,00')
+  ('3 - ano só com eventos excluídos', '04', 'ano 2027', 'R$', 'R$ 0,00')

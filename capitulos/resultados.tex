@@ -1,4 +1,4 @@
-Este capítulo mostra o que aconteceu no estudo de caso. Ele descreve o que foi convertido, o resultado dos testes, os desafios observados, o que o desenvolvedor pode fazer e os limites do estudo.
+Este capítulo mostra o que aconteceu no estudo de caso. Ele descreve o que foi convertido, o resultado dos testes, os testes adicionais, os desafios observados, o que o desenvolvedor pode fazer e os limites do estudo.
 
 \section{Conversão de regras}
 \label{sec:convertido}
@@ -46,6 +46,103 @@ Total & 41 & 41 & 0 \\
 Nas regras 02, 03 e 04, os textos em reais gerados pelo código também foram iguais aos da coluna ``Texto em reais''. Essa coluna foi montada a partir do formato das fórmulas, e não copiada da tela (Seção~\ref{sec:esperados}). Assim, a igualdade mostra que o código segue esse formato, mas não confirma o texto exibido pelo aplicativo. Na regra 01, a lista de anos apareceu na mesma ordem da fórmula, do maior para o menor.
 
 Além disso, os 45 testes escritos pelo agente foram aprovados (Apêndice~\ref{ap:pytest}). Eles se dividem em: 3 de leitura dos dados e formatação, 3 da regra 01, 28 da regra 02 (um por linha de custo e cinco casos especiais), 7 da regra 03 e 4 da regra 04. Nesses testes, os valores esperados estão escritos no próprio arquivo de testes, e não são lidos da tabela de resultados esperados do estudo. Por isso, eles não substituem a comparação apresentada acima.
+
+\section{Testes adicionais}
+\label{sec:testes-adicionais}
+
+Os 41 valores da seção anterior têm alcance limitado, como explica a Seção~\ref{sec:esperados}. Para ampliá-lo, foram feitos três testes adicionais. Os casos vieram das lacunas já listadas na Seção~\ref{sec:limitacoes}: centavos e arredondamento, ano sem eventos aprovados e ano com apenas eventos excluídos.
+
+Para isso, foram acrescentados dados novos, sem mudar os originais: os eventos 11 a 14 e os custos 24 a 27, em anos novos (2027, 2028 e 2029). Cada ano corresponde a um caso:
+
+\begin{itemize}
+    \item caso 1, centavos e arredondamento (2029): um evento aprovado com um custo complementar de R\$~10,005 (custo 26) e uma passagem para 3 pessoas a R\$~333,335 cada (custo 27), que resulta em R\$~1.000,005;
+    \item caso 2, ano sem eventos aprovados (2028): dois eventos, um Em Aberto e um Em Análise, com uma linha de custo (custo 25);
+    \item caso 3, ano com apenas eventos excluídos (2027): um evento aprovado, mas marcado como excluído, com uma linha de custo (custo 24).
+\end{itemize}
+
+Os dados e os valores esperados foram criados depois da segunda conversão. Os valores esperados foram lidos pela autora no mesmo aplicativo de teste do Power Apps, com as fórmulas originais, sem alterá-las.
+
+As Figuras~\ref{fig:teste-2029} e~\ref{fig:teste-2027-2028} são capturas de tela desse aplicativo. Nelas, uma galeria é uma lista de itens, e um rótulo é um campo que mostra um texto. A galeria da esquerda mostra o resultado da regra 01 (eventos por ano), e a da direita, o resultado da regra 02 (valor de cada linha de custo). O rótulo de cima mostra a regra 03 (total previsto), e o de baixo, a regra 04 (total realizado). O destaque em um item da galeria da esquerda não indica o ano usado nos totais. Esse ano foi trocado na linha \texttt{Set(Var\allowbreak Ano\allowbreak Exercicio\allowbreak Selecionado;\allowbreak\ ...)} do \texttt{App.OnStart}. Essa linha faz parte do roteiro original, na pasta \texttt{estudo-caso/harness}, e não aparece no Código~\ref{cod:onstart-adicional}, no Apêndice~\ref{ap:testes-adicionais}, que traz só as linhas acrescentadas. As figuras mostram o que o aplicativo exibiu.
+
+\begin{figure}[htbp]
+\centering
+\caption{Aplicativo de teste com o ano 2029 selecionado}
+\label{fig:teste-2029}
+\begin{elemento}{Fonte: captura de tela da autora (2026).}
+\includegraphics[width=\textwidth]{figuras/teste_adicional_2029.png}
+\end{elemento}
+\end{figure}
+
+Na Figura~\ref{fig:teste-2029}, os custos 26 e 27 aparecem como R\$~10,01 e R\$~1.000,00, e os dois totais, como R\$~1.010,02. A regra 02 formata o valor de cada linha com a função \texttt{Text}, que transforma um número em texto, no formato \texttt{\#.\#\#0,00}. A regra 03 soma sete partes e arredonda cada uma com a função \texttt{Round}, neste caso para duas casas decimais. São funções diferentes. O total da regra 03 é igual à soma de R\$~10,01 e R\$~1.000,01. Isso indica que a linha do custo 27, exibida como R\$~1.000,00 pela regra 02, entrou no total como R\$~1.000,01. O Código~\ref{cod:trechos-2029}, no Apêndice~\ref{ap:testes-adicionais}, mostra as linhas principais, e a fórmula completa da regra 03 está no Código~\ref{cod:formula-regra03}. A da regra 02 está no repositório do estudo, na pasta \texttt{estudo-caso/formulas}.
+
+\begin{figure}[htbp]
+\centering
+\caption{Aplicativo de teste com os anos 2027 e 2028 selecionados (tela idêntica nos dois)}
+\label{fig:teste-2027-2028}
+\begin{elemento}{Fonte: captura de tela da autora (2026).}
+\includegraphics[width=\textwidth]{figuras/teste_adicional_2027_2028.png}
+\end{elemento}
+\end{figure}
+
+A Figura~\ref{fig:teste-2027-2028} representa os dois anos, porque a tela foi idêntica com 2027 e com 2028. O rótulo da regra 03 ficou vazio, o da regra 04 mostrou só ``R\$'', e o ano de 2027 não aparece na lista da regra 01. A explicação está nas fórmulas:
+
+\begin{itemize}
+    \item a regra 01 monta a lista de anos a partir de todos os eventos, inclusive os excluídos, mas depois mantém só os anos com contagem diferente de zero. Como o único evento de 2027 está excluído, esse ano não aparece;
+    \item a regra 03 soma só os eventos aprovados do ano, sem os excluídos. Nos anos 2027 e 2028 não há nenhum, e a soma não mostrou valor no aplicativo;
+    \item a regra 04 usa a função \texttt{Coalesce}, que devolve o primeiro argumento que não está vazio. A intenção parece ser mostrar ``-'' quando não há valor. Mas o primeiro argumento começa com \texttt{\textquotedbl R\$\ \textquotedbl\ \&} e nunca é vazio. Por isso, o ``-'' não aparece, e sobra o ``R\$'' (DUVIDA-7, Apêndice~\ref{ap:duvidas}).
+\end{itemize}
+
+O Código~\ref{cod:trechos-2027-2028}, no Apêndice~\ref{ap:testes-adicionais}, mostra essas linhas. As fórmulas 01 e 04 completas estão no repositório do estudo, na pasta \texttt{estudo-caso/formulas}.
+
+Com os valores esperados registrados, o código da segunda conversão foi executado sem nenhuma alteração, e um script comparou os resultados (Apêndice~\ref{ap:testes-adicionais}). Os casos vieram das lacunas da Seção~\ref{sec:limitacoes}, e os valores esperados vieram do aplicativo. Assim, o código não foi ajustado para fazer os valores coincidirem. O critério de comparação foi o texto exato, sem normalização. Por isso, ``R\$~0,00'' não foi tratado como equivalente a um resultado vazio.
+
+Dos 25 valores novos, 20 coincidiram e 5 divergiram. Além deles, 16 valores de conferência dos dados originais (14 da regra 01 de 2025 e 2026, mais os totais de 2026 das regras 03 e 04) continuaram iguais aos esperados. O Quadro~\ref{quad:adicionais} resume os 25 valores novos.
+
+\begin{quadro}[htb]
+\centering
+\caption{Resultado dos três testes adicionais (25 valores novos)}
+\label{quad:adicionais}
+\small
+\begin{elemento}{Fonte: elaborado pela autora, com base na saída do script de comparação dos testes adicionais.\par Nota: na regra 01, as contagens estão na ordem total, Em Aberto, Em Análise, Não Aprovado, Aprovado, Cancelado e Aprovado para ajustes.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.9cm}}
+\toprule
+\textbf{Caso} & \textbf{Regra} & \textbf{Esperado (aplicativo)} & \textbf{Obtido (código)} & \textbf{Resultado} \\
+\midrule
+1 (2029) & 02, custo 26 & R\$~10,01 & R\$~10,01 & Coincidiu \\
+1 (2029) & 02, custo 27 & R\$~1.000,00 & R\$~1.000,01 & Divergiu \\
+1 (2029) & 03 & R\$~1.010,02 & R\$~1.010,02 & Coincidiu \\
+1 (2029) & 04 & R\$~1.010,02 & R\$~1.010,02 & Coincidiu \\
+1 (2029) & 01 (7 valores) & 1, 0, 0, 0, 1, 0, 0 & 1, 0, 0, 0, 1, 0, 0 & Coincidiu \\
+\midrule
+2 (2028) & 02, custo 25 & R\$~300,00 & R\$~300,00 & Coincidiu \\
+2 (2028) & 03 & sem valor & R\$~0,00 & Divergiu \\
+2 (2028) & 04 & R\$ & R\$~0,00 & Divergiu \\
+2 (2028) & 01 (7 valores) & 2, 1, 1, 0, 0, 0, 0 & 2, 1, 1, 0, 0, 0, 0 & Coincidiu \\
+\midrule
+3 (2027) & 02, custo 24 & R\$~500,00 & R\$~500,00 & Coincidiu \\
+3 (2027) & 03 & sem valor & R\$~0,00 & Divergiu \\
+3 (2027) & 04 & R\$ & R\$~0,00 & Divergiu \\
+3 (2027) & 01 (1 valor) & o ano não aparece & o ano não aparece & Coincidiu \\
+\bottomrule
+\end{tabular}
+\end{elemento}
+\end{quadro}
+
+A mesma comparação também foi escrita como testes em pytest, no arquivo \texttt{test\_\allowbreak adicional.py}, que está no repositório. Na execução, 36 testes passaram e 5 foram registrados como divergências esperadas, marcados com \textit{xfail}. Um teste \textit{xfail} é um teste que se sabe que não passa. Ele é mantido, com o motivo escrito, para que a divergência continue visível. Os 36 testes que passaram correspondem aos 20 valores novos que coincidiram e aos 16 valores de conferência. Os valores esperados vêm do aplicativo de teste, e a independência vem da origem desses valores, e não de quem escreveu o arquivo de testes. O arquivo foi escrito com apoio de um agente de IA, a partir desses valores. Seu código e a saída da execução estão no Apêndice~\ref{ap:testes-adicionais}.
+
+\subsection*{Centavos e arredondamento}
+
+No caso 1, o custo 26 (R\$~10,01) e os totais previsto e realizado de 2029 (R\$~1.010,02) coincidiram. A divergência foi no custo 27, que tem 3 pessoas $\times$ R\$ 333,335, o que dá R\$ 1.000,005. O aplicativo mostrou R\$~1.000,00, e o código, R\$~1.000,01. O código usa o tipo Decimal e arredonda ``metade para cima''. A causa no aplicativo não foi investigada. Uma hipótese a verificar é a forma como o aplicativo representa o número. Nesse caso, o total do ano coincidiu, embora a linha tenha divergido.
+
+\subsection*{Anos sem registros}
+
+Nos casos 2 e 3, a regra 01 e os custos 25 e 24 coincidiram, e os eventos de 2028 foram contados como esperado. Divergiram as regras 03 e 04, nas quais o código devolveu ``R\$~0,00''. Essa diferença responde à DUVIDA-7 do agente (Apêndice~\ref{ap:duvidas}). Ele registrou que não sabia se a soma de uma lista vazia daria 0 ou vazio no aplicativo e devolveu ``R\$~0,00''. O teste mostrou que o aplicativo devolve vazio.
+
+\subsection*{O que as divergências mostram}
+
+As divergências dos casos 2 e 3 são de representação do resultado vazio, e a do caso 1 é de arredondamento. Não se afirma que o código esteja certo ou errado. Decidir qual comportamento é o correto cabe a quem define o requisito: manter o que o aplicativo mostra hoje ou adotar outro, como o zero. Isso se liga ao que este trabalho já aponta na Seção~\ref{sec:desafios-observados}: neste estudo, a dificuldade esteve em decidir qual comportamento é o correto.
+
+Esses testes ampliam o alcance dos 41 valores, mas continuam limitados. Os casos foram escolhidos pela autora, usam as mesmas quatro regras e o mesmo aplicativo de teste e não esgotam as combinações possíveis.
 
 \section{Comparação entre as duas conversões}
 \label{sec:comparacao-conversoes}
@@ -101,7 +198,7 @@ A regra 02 busca o valor da diária na lista de diárias sem desconsiderar as ex
 
 \subsection*{O ``-'' da regra 04 nunca aparece}
 
-A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', por isso, nunca é vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. O ponto foi registrado pelo agente nas duas conversões (na segunda, como DUVIDA-7). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
+A regra 04 usa a função \texttt{Coalesce} para mostrar ``-'' quando não há valor. Mas o primeiro argumento sempre começa com ``R\$'', por isso, nunca é vazio, e o ``-'' não aparece. O código em Python também não devolve ``-''. O ponto foi registrado pelo agente nas duas conversões (na segunda, como DUVIDA-7). Nos testes adicionais, sem registros, o aplicativo mostrou apenas ``R\$'' na regra 04 (Seção~\ref{sec:testes-adicionais}). Não foi identificada ligação direta desse ponto com os desafios do Quadro~\ref{tab:desafios}.
 
 \subsection*{De onde vêm os valores convertidos}
 
@@ -134,7 +231,7 @@ Tamanho do sistema & Não observado & O caso tem um único tamanho, pequeno, e o
 Complexidade das funcionalidades & Não observado & As quatro regras, de dificuldades diferentes, deram os mesmos resultados do aplicativo de teste. \\
 Regras escondidas & Observado, de outra forma & Os comportamentos ocultos foram registrados pelo próprio agente; a origem dos valores convertidos não foi identificada. \\
 Atalhos do agente & Não observado & Na segunda conversão, o agente não acessou os resultados esperados nem arquivos fora da pasta; o isolamento não foi técnico. \\
-Verificação e qualidade dos testes & Observado & Os testes do agente não bastavam para aceitar o código, e vários casos, como centavos, ficaram sem teste. \\
+Verificação e qualidade dos testes & Observado & Os testes do agente não bastavam para aceitar o código, e alguns casos, como centavos, só foram testados depois, nos testes adicionais. \\
 Linguagens antigas & Não aplicável & O estudo não converte código em linguagens como MUMPS ou assembly. \\
 Custo & Não observado (não medido) & O custo em \textit{tokens} não foi registrado; apenas o tempo da segunda conversão, cerca de três minutos. \\
 \bottomrule
@@ -150,7 +247,7 @@ O desafio das regras escondidas apareceu de outra forma. Em \citeonline{alves202
 
 Os atalhos relatados por \citeonline{may2025freshbrew} e \citeonline{li2026repomod} não foram observados. Na segunda conversão, o agente não teve acesso aos resultados esperados, e o histórico não mostra acesso a arquivos fora da pasta. Esse isolamento, porém, não foi técnico.
 
-A qualidade dos testes, apontada por \citeonline{pan2024lost}, foi um limite real. Os 45 testes do agente foram aprovados, mas foram escritos por ele, e vários casos ficaram sem teste, como valores com centavos. Por isso, a verificação principal foi a comparação com os valores esperados. Os valores obtidos no aplicativo de teste funcionaram como testes de caracterização \cite{feathers2004working}: eles registram o que as fórmulas calculam hoje, e não o que deveriam calcular.
+A qualidade dos testes, apontada por \citeonline{pan2024lost}, foi um limite real. Os 45 testes do agente foram aprovados, mas foram escritos por ele, e alguns casos, como os valores com centavos, só foram testados depois, nos testes adicionais (Seção~\ref{sec:testes-adicionais}). Por isso, a verificação principal foi a comparação com os valores esperados. Os valores obtidos no aplicativo de teste funcionaram como testes de caracterização \cite{feathers2004working}: eles registram o que as fórmulas calculam hoje, e não o que deveriam calcular.
 
 Os desafios das linguagens antigas e do custo não puderam ser comparados. O estudo não trata de linguagens como MUMPS ou assembly, e o custo em \textit{tokens} não foi medido.
 
@@ -163,7 +260,7 @@ A partir do que foi observado neste estudo, sugerem-se alguns cuidados. Eles dec
     \item \textbf{Listar onde cada regra aparece.} Neste estudo, a regra dos registros excluídos estava em várias fórmulas, e cada uma a tratava de forma própria. Antes de converter, recomenda-se procurar todas as fórmulas que usam o campo \texttt{Excluido} e registrar quais o consideram e quais não.
     \item \textbf{Pedir ao agente que registre dúvidas.} Na segunda conversão, o pedido orientava o agente a registrar as ambiguidades em vez de supor o comportamento. Com isso, ele apontou que o valor das linhas de custo é calculado de formas diferentes nas regras 02 e 03. Manter essa orientação no pedido ajuda a encontrar essas diferenças antes dos testes.
     \item \textbf{Perguntar à equipe a origem dos campos guardados.} Neste estudo, a origem de \texttt{Valor\allowbreak Convertido} e \texttt{Inscricao\allowbreak Convertida} não foi identificada. Perguntar ao responsável pelo sistema antes de converter evita copiar um campo sem saber como ele é calculado.
-    \item \textbf{Escrever testes com centavos e casos de borda.} Nos casos testados, todos os valores eram inteiros, e vários casos ficaram sem teste. Incluir valores com centavos, anos sem eventos aprovados e linhas sem nenhum caso que se aplique ajudaria a testar o arredondamento e os comportamentos que não apareceram.
+    \item \textbf{Escrever testes com centavos e casos de borda.} Nos 41 valores, todos os dados eram inteiros. Os testes adicionais incluíram centavos, um ano sem eventos aprovados e um ano com apenas eventos excluídos e mostraram diferenças de arredondamento e de resultado vazio (Seção~\ref{sec:testes-adicionais}). Por isso, recomenda-se incluir esses casos desde o início, além de linhas sem nenhum caso que se aplique.
     \item \textbf{Conferir o texto na tela.} O texto em reais foi montado a partir do formato das fórmulas, e não copiado da tela. Copiar alguns textos diretamente do app ajudaria a confirmar o formato, o caso do ``R\$'' sozinho e o ``-'' da regra 04.
 \end{itemize}
 
@@ -178,11 +275,9 @@ Segundo, as duas conversões usaram o mesmo agente e o mesmo modelo. O agente da
 
 Terceiro, a coluna com o texto mostrado na tela, como ``R\$~19.450,00'', não foi copiada da tela. Ela foi montada pelo agente, a partir do formato das fórmulas, com os valores anotados pela autora.
 
-Quarto, todos os valores dos dados são inteiros. Por isso, nenhum caso testa centavos nem o arredondamento. Também ficaram sem teste:
+Quarto, nos 41 valores, todos os dados são inteiros. Por isso, nenhum caso testava centavos e arredondamento, um ano sem eventos aprovados ou um ano com apenas eventos excluídos. Esses três casos foram testados depois, nos testes adicionais (Seção~\ref{sec:testes-adicionais}). Eles também foram escolhidos pela autora a partir dessas lacunas e não esgotam as combinações possíveis. Os testes em pytest dessa seção foram escritos com apoio de um agente de IA, e a independência vem da origem dos valores esperados, que é o aplicativo de teste. Continuam sem teste:
 
 \begin{itemize}
-    \item um ano que tem apenas eventos excluídos;
-    \item um ano sem eventos aprovados;
     \item uma linha de custo com campos de mais de um tipo preenchidos;
     \item uma linha da regra 02 sem nenhum caso que se aplique, ou com o valor convertido vazio.
 \end{itemize}
@@ -192,6 +287,8 @@ Quinto, foram convertidas apenas quatro regras de um sistema maior.
 Sexto, a segunda conversão levou cerca de três minutos, segundo o histórico do agente. O tempo gasto nas demais etapas, como preparar os dados e o aplicativo de teste, não foi registrado. Por isso, o custo em tempo não foi avaliado neste estudo.
 
 Sétimo, a busca de estudos não foi sistemática, e a revisão pode não incluir todos os estudos da área.
+
+Oitavo, o SIS Eventos é um sistema recente, em uso desde 2024. Tratá-lo como legado é uma escolha da autora, justificada pela dependência da instituição e pela falta de documentação das regras (Seção~\ref{sec:escolha-sistema}). Ele não é legado por obsolescência tecnológica, e os resultados podem ser diferentes em sistemas antigos.
 
 Por tudo isso, o fato de o código ter coincidido com os valores esperados na primeira execução dos testes não permite concluir que a conversão é simples. Nos casos testados, o código em Python produziu os mesmos resultados do aplicativo de teste. Os comportamentos descritos na Seção~\ref{sec:desafios-observados} não foram revelados por falha de teste. Eles foram registrados pelo próprio agente, nas duas conversões, a partir da leitura das fórmulas. A confirmação de cada um depende de quem conhece o sistema, e esses pontos são listados a seguir.
 

@@ -1,0 +1,42 @@
+caso,regra,chave,valor_mostrado_pelo_aplicativo
+"1 - centavos e arredondamento (ano 2029)",02,custo 26,"R$ 10,01"
+"1 - centavos e arredondamento (ano 2029)",02,custo 27,"R$ 1.000,00"
+"1 - centavos e arredondamento (ano 2029)",03,ano 2029,"R$ 1.010,02"
+"1 - centavos e arredondamento (ano 2029)",04,ano 2029,"R$ 1.010,02"
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Total,1
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Em Aberto,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Em Análise,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Não Aprovado,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Aprovado,1
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Cancelado,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Aprovado para ajustes,0
+"2 - ano sem eventos aprovados (ano 2028)",02,custo 25,"R$ 300,00"
+"2 - ano sem eventos aprovados (ano 2028)",03,ano 2028,(vazio)
+"2 - ano sem eventos aprovados (ano 2028)",04,ano 2028,R$
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Total,2
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Em Aberto,1
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Em Análise,1
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Não Aprovado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Aprovado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Cancelado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Aprovado para ajustes,0
+"3 - ano só com eventos excluídos (ano 2027)",02,custo 24,"R$ 500,00"
+"3 - ano só com eventos excluídos (ano 2027)",03,ano 2027,(vazio)
+"3 - ano só com eventos excluídos (ano 2027)",04,ano 2027,R$
+"3 - ano só com eventos excluídos (ano 2027)",01,ano 2027 - aparece na lista,não
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Total,7
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Em Aberto,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Em Análise,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Não Aprovado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Aprovado,3
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Cancelado,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Aprovado para ajustes,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Total,2
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Em Aberto,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Em Análise,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Não Aprovado,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Aprovado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Cancelado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Aprovado para ajustes,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",03,ano 2026,"R$ 19.450,00"
+"4 - conferência de que nada mudou (anos 2026 e 2025)",04,ano 2026,"R$ 20.350,00"

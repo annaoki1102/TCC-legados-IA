@@ -1,0 +1,40 @@
+LINHAS ACRESCENTADAS AO App.OnStart DO APLICATIVO DE TESTE (TESTES ADICIONAIS)
+==============================================================================
+
+Estas linhas completam o App.OnStart de estudo-caso/harness/teste_app_vazio.txt.
+Os dados novos foram criados DEPOIS da segunda conversão, e o agente da
+conversão não os viu. As fórmulas 01 a 04 não mudam. Os dados originais
+(eventos 1 a 10, custos 1 a 23 e as 3 diárias) também não mudam.
+
+Os decimais estão com vírgula, como no Power Apps em português, e o
+separador de argumentos é ";" (igual ao roteiro original). No CSV
+(dados/), os mesmos valores aparecem com ponto.
+
+Como usar
+---------
+1. No App.OnStart do aplicativo de teste, na coleção TB_EVENTOS, coloque ";"
+   depois do último registro existente (ID 10) e cole as 4 linhas de eventos
+   abaixo, antes do ")" que fecha o Table(.
+2. Faça o mesmo na coleção TB_PREVISAO_CUSTO_EVENTOS: coloque ";" depois do
+   registro ID 23 e cole as 4 linhas de custos abaixo.
+3. Depois de "Executar OnStart", TB_EVENTOS deve ter 14 linhas e
+   TB_PREVISAO_CUSTO_EVENTOS, 27 linhas. TB_DIARIAS_NACIONAIS continua com 3.
+4. Para cada ano a conferir, troque o ano em
+   Set(VarAnoExercicioSelecionado; <ano>) e rode "Executar OnStart" de novo.
+   Anos usados: 2027, 2028 e 2029 (e 2026 para conferir que nada mudou).
+
+
+----- EVENTOS NOVOS (acrescentar em TB_EVENTOS) -----
+        {ID: 11; nome: "Evento Ficticio Lambda"; DT_Inicio: Date(2027; 3; 1); 'Status de participação': {Value: "Aprovado"}; Excluido: "*"};
+        {ID: 12; nome: "Evento Ficticio Mi"; DT_Inicio: Date(2028; 4; 10); 'Status de participação': {Value: "Em Aberto"}; Excluido: ""};
+        {ID: 13; nome: "Evento Ficticio Ni"; DT_Inicio: Date(2028; 6; 15); 'Status de participação': {Value: "Em Análise"}; Excluido: ""};
+        {ID: 14; nome: "Evento Ficticio Xi"; DT_Inicio: Date(2029; 5; 5); 'Status de participação': {Value: "Aprovado"}; Excluido: ""}
+----- FIM DOS EVENTOS NOVOS -----
+
+
+----- CUSTOS NOVOS (acrescentar em TB_PREVISAO_CUSTO_EVENTOS) -----
+        {ID: 24; ID_EVENTO: 11; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 500; Realizado: 500};
+        {ID: 25; ID_EVENTO: 12; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 300; Realizado: 300};
+        {ID: 26; ID_EVENTO: 14; Excluido: ""; 'Tipo de Custo': {Value: ""}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': 10,005; 'Valor Seguro Viagem': Blank(); 'Passagem individual': Blank(); Realizado: 10,01};
+        {ID: 27; ID_EVENTO: 14; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 3; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 333,335; Realizado: 1000,01}
+----- FIM DOS CUSTOS NOVOS -----

@@ -1,0 +1,8 @@
+.x..........xx........xx.................                                [100%]
+=========================== short test summary info ===========================
+XFAIL test_adicional.py::test_caso1_centavos_e_arredondamento_2029[caso1-regra02-custo27] - custo 27 (3 pessoas x 333,335 = 1000,005): o aplicativo mostra R$ 1.000,00 e o código R$ 1.000,01 (diferença de arredondamento)
+XFAIL test_adicional.py::test_caso2_ano_sem_eventos_aprovados_2028[caso2-regra03-ano2028] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso2_ano_sem_eventos_aprovados_2028[caso2-regra04-ano2028] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso3_ano_so_com_eventos_excluidos_2027[caso3-regra03-ano2027] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso3_ano_so_com_eventos_excluidos_2027[caso3-regra04-ano2027] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+36 passed, 5 xfailed in 0.10s

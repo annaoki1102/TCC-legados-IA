@@ -213,3 +213,320 @@ confirmação de quem conhece o negócio.
   {apendices/relatorio_de_originalidade.pdf}
 \includepdf[pages=2-, scale=0.9, offset=0.25cm 0cm, pagecommand={}]
   {apendices/relatorio_de_originalidade.pdf}
+
+\chapter{Testes adicionais}
+\label{ap:testes-adicionais}
+
+{\sloppy Os arquivos dos três testes adicionais estão no repositório do estudo, na pasta \texttt{estudo-caso/\allowbreak testes\_\allowbreak adicionais} (Seção~\ref{sec:testes-adicionais}). Os dados completos (eventos, custos e diárias) e o roteiro de uso ficam nessa pasta. Aqui aparecem as linhas acrescentadas ao \texttt{App.OnStart} do aplicativo de teste, os valores esperados, a saída do script de comparação, o arquivo de testes em pytest e a saída da sua execução. As linhas do \texttt{App.OnStart} foram reproduzidas sem alteração, e as instruções de uso foram omitidas.\par}
+
+\begin{lstlisting}[caption={Linhas acrescentadas ao App.OnStart do aplicativo de teste}, label={cod:onstart-adicional}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+// Eventos novos (acrescentados em TB_EVENTOS)
+{ID: 11; nome: "Evento Ficticio Lambda"; DT_Inicio: Date(2027; 3; 1); 'Status de participação': {Value: "Aprovado"}; Excluido: "*"};
+{ID: 12; nome: "Evento Ficticio Mi"; DT_Inicio: Date(2028; 4; 10); 'Status de participação': {Value: "Em Aberto"}; Excluido: ""};
+{ID: 13; nome: "Evento Ficticio Ni"; DT_Inicio: Date(2028; 6; 15); 'Status de participação': {Value: "Em Análise"}; Excluido: ""};
+{ID: 14; nome: "Evento Ficticio Xi"; DT_Inicio: Date(2029; 5; 5); 'Status de participação': {Value: "Aprovado"}; Excluido: ""}
+
+// Custos novos (acrescentados em TB_PREVISAO_CUSTO_EVENTOS)
+{ID: 24; ID_EVENTO: 11; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 500; Realizado: 500};
+{ID: 25; ID_EVENTO: 12; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 300; Realizado: 300};
+{ID: 26; ID_EVENTO: 14; Excluido: ""; 'Tipo de Custo': {Value: ""}; 'QTD de Pessoas': 1; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': 10,005; 'Valor Seguro Viagem': Blank(); 'Passagem individual': Blank(); Realizado: 10,01};
+{ID: 27; ID_EVENTO: 14; Excluido: ""; 'Tipo de Custo': {Value: "Passagem"}; 'QTD de Pessoas': 3; 'QTD de Diárias': Blank(); ID_Diaria: Blank(); 'Valor diária - Outro Cargo': Blank(); 'Valor em U$ diária internacional': Blank(); 'Cotação Dolar/Real': Blank(); ValorConvertido: Blank(); 'Moeda  - Inscrição': Blank(); 'Valor Inscrição': Blank(); InscricaoConvertida: Blank(); 'Valor Custo Complementar': Blank(); 'Valor Seguro Viagem': Blank(); 'Passagem individual': 333,335; Realizado: 1000,01}
+\end{lstlisting}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base no arquivo \texttt{power\_apps\_onstart\_adicional.txt}.\par}
+
+\begin{lstlisting}[caption={Valores esperados dos testes adicionais}, label={cod:esperados-adicionais}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+caso,regra,chave,valor_mostrado_pelo_aplicativo
+"1 - centavos e arredondamento (ano 2029)",02,custo 26,"R$ 10,01"
+"1 - centavos e arredondamento (ano 2029)",02,custo 27,"R$ 1.000,00"
+"1 - centavos e arredondamento (ano 2029)",03,ano 2029,"R$ 1.010,02"
+"1 - centavos e arredondamento (ano 2029)",04,ano 2029,"R$ 1.010,02"
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Total,1
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Em Aberto,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Em Análise,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Não Aprovado,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Aprovado,1
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Cancelado,0
+"1 - centavos e arredondamento (ano 2029)",01,ano 2029 - Aprovado para ajustes,0
+"2 - ano sem eventos aprovados (ano 2028)",02,custo 25,"R$ 300,00"
+"2 - ano sem eventos aprovados (ano 2028)",03,ano 2028,(vazio)
+"2 - ano sem eventos aprovados (ano 2028)",04,ano 2028,R$
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Total,2
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Em Aberto,1
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Em Análise,1
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Não Aprovado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Aprovado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Cancelado,0
+"2 - ano sem eventos aprovados (ano 2028)",01,ano 2028 - Aprovado para ajustes,0
+"3 - ano só com eventos excluídos (ano 2027)",02,custo 24,"R$ 500,00"
+"3 - ano só com eventos excluídos (ano 2027)",03,ano 2027,(vazio)
+"3 - ano só com eventos excluídos (ano 2027)",04,ano 2027,R$
+"3 - ano só com eventos excluídos (ano 2027)",01,ano 2027 - aparece na lista,não
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Total,7
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Em Aberto,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Em Análise,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Não Aprovado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Aprovado,3
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Cancelado,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2026 - Aprovado para ajustes,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Total,2
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Em Aberto,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Em Análise,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Não Aprovado,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Aprovado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Cancelado,1
+"4 - conferência de que nada mudou (anos 2026 e 2025)",01,ano 2025 - Aprovado para ajustes,0
+"4 - conferência de que nada mudou (anos 2026 e 2025)",03,ano 2026,"R$ 19.450,00"
+"4 - conferência de que nada mudou (anos 2026 e 2025)",04,ano 2026,"R$ 20.350,00"
+\end{lstlisting}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base nos valores mostrados pelo aplicativo de teste.\par}
+
+\begin{lstlisting}[caption={Saída do script de comparação dos testes adicionais}, label={cod:saida-adicional}, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+regras importado de: ../conversao_v2/regras.py
+pasta de dados: dados/
+eventos 14 custos 27 diarias 3
+anos que aparecem na regra 01: [2029, 2028, 2026, 2025]
+
+VALOR POR VALOR (caso | regra | chave | esperado (aplicativo) | obtido (código) | resultado)
+  1 - centavos e arredondamento | 02 | custo 26 | esperado='R$ 10,01' | obtido='R$ 10,01' | COINCIDIU [valor numérico do código: 10.005]
+  1 - centavos e arredondamento | 02 | custo 27 | esperado='R$ 1.000,00' | obtido='R$ 1.000,01' | DIVERGIU [valor numérico do código: 1000.005]
+  1 - centavos e arredondamento | 03 | ano 2029 | esperado='R$ 1.010,02' | obtido='R$ 1.010,02' | COINCIDIU [valor numérico do código: 1010.02]
+  1 - centavos e arredondamento | 04 | ano 2029 | esperado='R$ 1.010,02' | obtido='R$ 1.010,02' | COINCIDIU [valor numérico do código: 1010.02]
+  1 - centavos e arredondamento | 01 | ano 2029 - Total | esperado='1' | obtido='1' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Em Aberto | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Em Análise | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  1 - centavos e arredondamento | 01 | ano 2029 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 02 | custo 25 | esperado='R$ 300,00' | obtido='R$ 300,00' | COINCIDIU [valor numérico do código: 300]
+  2 - ano sem eventos aprovados | 03 | ano 2028 | esperado='(vazio)' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  2 - ano sem eventos aprovados | 04 | ano 2028 | esperado='R$' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Total | esperado='2' | obtido='2' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Em Aberto | esperado='1' | obtido='1' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Em Análise | esperado='1' | obtido='1' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  2 - ano sem eventos aprovados | 01 | ano 2028 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  3 - ano só com eventos excluídos | 02 | custo 24 | esperado='R$ 500,00' | obtido='R$ 500,00' | COINCIDIU [valor numérico do código: 500]
+  3 - ano só com eventos excluídos | 03 | ano 2027 | esperado='(vazio)' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  3 - ano só com eventos excluídos | 04 | ano 2027 | esperado='R$' | obtido='R$ 0,00' | DIVERGIU [valor numérico do código: 0]
+  3 - ano só com eventos excluídos | 01 | ano 2027 - aparece na lista | esperado='não' | obtido='não' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Total | esperado='7' | obtido='7' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Em Aberto | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Em Análise | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Não Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Aprovado | esperado='3' | obtido='3' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Cancelado | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2026 - Aprovado para ajustes | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Total | esperado='2' | obtido='2' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Em Aberto | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Em Análise | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Não Aprovado | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Aprovado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Cancelado | esperado='1' | obtido='1' | COINCIDIU
+  4 - conferência de que nada mudou | 01 | ano 2025 - Aprovado para ajustes | esperado='0' | obtido='0' | COINCIDIU
+  4 - conferência de que nada mudou | 03 | ano 2026 | esperado='R$ 19.450,00' | obtido='R$ 19.450,00' | COINCIDIU [valor numérico do código: 19450.00]
+  4 - conferência de que nada mudou | 04 | ano 2026 | esperado='R$ 20.350,00' | obtido='R$ 20.350,00' | COINCIDIU [valor numérico do código: 20350]
+
+POR REGRA (valor): regra -> batem / não batem
+  01 -> 29 / 0
+  02 -> 3 / 1
+  03 -> 2 / 2
+  04 -> 2 / 2
+total: 36 / 5
+
+VALORES QUE NÃO BATEM:
+  ('1 - centavos e arredondamento', '02', 'custo 27', 'R$ 1.000,00', 'R$ 1.000,01')
+  ('2 - ano sem eventos aprovados', '03', 'ano 2028', '(vazio)', 'R$ 0,00')
+  ('2 - ano sem eventos aprovados', '04', 'ano 2028', 'R$', 'R$ 0,00')
+  ('3 - ano só com eventos excluídos', '03', 'ano 2027', '(vazio)', 'R$ 0,00')
+  ('3 - ano só com eventos excluídos', '04', 'ano 2027', 'R$', 'R$ 0,00')
+\end{lstlisting}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base na saída do script de comparação.\par}
+
+\begin{lstlisting}[caption={Testes adicionais em pytest}, label={cod:test-adicional}, literate={à}{{\`a}}1 {á}{{\'a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {ç}{{\c c}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+"""Testes adicionais da segunda conversão (conversao_v2/regras.py), em pytest.
+
+O código da conversão é importado sem ser modificado. Os dados estão em
+dados/ (pasta desta pasta) e os valores esperados são lidos de
+resultados_esperados_adicionais.csv, sem serem escritos à mão aqui. Esses
+valores foram lidos pela autora no aplicativo de teste do Power Apps,
+rodando as fórmulas originais.
+
+Critério (o mesmo de compara_adicional.py): texto exato, sem normalizar.
+"(vazio)" no CSV significa que o aplicativo não mostrou nada; é comparado
+com o texto vazio, e "R$ 0,00" não é tratado como equivalente.
+
+Grupos: caso 1 (centavos, 2029), caso 2 (ano sem eventos aprovados, 2028),
+caso 3 (ano só com eventos excluídos, 2027) e conferência (2025 e 2026).
+Os cinco valores que divergem estão marcados com xfail(strict=True): o
+teste é mantido, falha como esperado e continua visível na saída.
+"""
+import csv
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # não cria __pycache__ dentro de conversao_v2
+
+import pytest
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent / "conversao_v2"))
+import regras as R  # noqa: E402  (código da conversão, sem alterações)
+
+COL = {"Total": "QTD_EVENTOS", "Em Aberto": "EM_ABERTO", "Em Análise": "EM_ANALISE",
+       "Não Aprovado": "NAO_APROVADO", "Aprovado": "APROVADO", "Cancelado": "CANCELADO",
+       "Aprovado para ajustes": "APROVADO_AJUSTE"}
+VAZIO = "(vazio)"
+
+MOTIVO_CUSTO27 = (
+    "custo 27 (3 pessoas x 333,335 = 1000,005): o aplicativo mostra R$ 1.000,00 "
+    "e o código R$ 1.000,01 (diferença de arredondamento)"
+)
+MOTIVO_VAZIO = (
+    "ano sem registros: o aplicativo mostra vazio (regra 03) ou só \"R$\" "
+    "(regra 04) e o código devolve \"R$ 0,00\" (ver DUVIDA-7, Apêndice E)"
+)
+# (caso, regra, chave) -> motivo
+DIVERGENCIAS = {
+    ("1", "02", "custo 27"): MOTIVO_CUSTO27,
+    ("2", "03", "ano 2028"): MOTIVO_VAZIO,
+    ("2", "04", "ano 2028"): MOTIVO_VAZIO,
+    ("3", "03", "ano 2027"): MOTIVO_VAZIO,
+    ("3", "04", "ano 2027"): MOTIVO_VAZIO,
+}
+
+
+def _ler_esperados():
+    with open(AQUI / "resultados_esperados_adicionais.csv", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _casos(grupo):
+    """Gera os parâmetros de um grupo (número do caso no CSV)."""
+    for l in _ler_esperados():
+        caso = l["caso"].split(" - ", 1)[0]
+        if caso != grupo:
+            continue
+        r, chave, esp = l["regra"], l["chave"], l["valor_mostrado_pelo_aplicativo"]
+        nome = "conferencia" if caso == "4" else "caso" + caso
+        id_ = f"{nome}-regra{r}-" + chave.lower().replace(" - ", "-").replace(" ", "")
+        marcas = []
+        if (caso, r, chave) in DIVERGENCIAS:
+            marcas.append(pytest.mark.xfail(strict=True, reason=DIVERGENCIAS[(caso, r, chave)]))
+        yield pytest.param(r, chave, esp, marks=marcas, id=id_)
+
+
+@pytest.fixture(scope="module")
+def dados():
+    pasta = AQUI / "dados"
+    return {
+        "ev": R.carregar_eventos(pasta),
+        "cu": R.carregar_custos(pasta),
+        "di": R.carregar_diarias(pasta),
+    }
+
+
+def obter(dados, regra, chave):
+    """Texto devolvido pelo código (ou None, ou "sim"/"não"/"ausente" na regra 01)."""
+    ev, cu, di = dados["ev"], dados["cu"], dados["di"]
+    if regra == "01":
+        ano = int(chave.split()[1])
+        linhas = [x for x in R.resumo_eventos_por_ano(ev) if x["ANO"] == ano]
+        if chave.endswith("aparece na lista"):
+            return "sim" if linhas else "não"
+        if not linhas:
+            return "ausente"
+        return str(linhas[0][COL[chave.split(" - ", 1)[1]]])
+    n = int(chave.split()[1])
+    if regra == "02":
+        c = [x for x in cu if x["ID"] == n][0]
+        return R.texto_linha_custo(c, di)
+    if regra == "03":
+        return R.texto_total_previsto(n, ev, cu, di)
+    return R.texto_total_realizado(n, ev, cu)
+
+
+def _confere(dados, regra, chave, esperado):
+    esp = "" if esperado == VAZIO else esperado
+    assert obter(dados, regra, chave) == esp
+
+
+@pytest.mark.parametrize("regra,chave,esperado", list(_casos("1")))
+def test_caso1_centavos_e_arredondamento_2029(dados, regra, chave, esperado):
+    _confere(dados, regra, chave, esperado)
+
+
+@pytest.mark.parametrize("regra,chave,esperado", list(_casos("2")))
+def test_caso2_ano_sem_eventos_aprovados_2028(dados, regra, chave, esperado):
+    _confere(dados, regra, chave, esperado)
+
+
+@pytest.mark.parametrize("regra,chave,esperado", list(_casos("3")))
+def test_caso3_ano_so_com_eventos_excluidos_2027(dados, regra, chave, esperado):
+    _confere(dados, regra, chave, esperado)
+
+
+@pytest.mark.parametrize("regra,chave,esperado", list(_casos("4")))
+def test_conferencia_dados_originais_2025_2026(dados, regra, chave, esperado):
+    _confere(dados, regra, chave, esperado)
+\end{lstlisting}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com apoio de um agente de IA, a partir dos valores esperados dos testes adicionais.\par}
+
+\begin{lstlisting}[caption={Saída do pytest dos testes adicionais}, label={cod:saida-pytest-adicional}, literate={à}{{\`a}}1 {á}{{\'a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {ç}{{\c c}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+.x..........xx........xx.................                                [100%]
+=========================== short test summary info ===========================
+XFAIL test_adicional.py::test_caso1_centavos_e_arredondamento_2029[caso1-regra02-custo27] - custo 27 (3 pessoas x 333,335 = 1000,005): o aplicativo mostra R$ 1.000,00 e o código R$ 1.000,01 (diferença de arredondamento)
+XFAIL test_adicional.py::test_caso2_ano_sem_eventos_aprovados_2028[caso2-regra03-ano2028] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso2_ano_sem_eventos_aprovados_2028[caso2-regra04-ano2028] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso3_ano_so_com_eventos_excluidos_2027[caso3-regra03-ano2027] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+XFAIL test_adicional.py::test_caso3_ano_so_com_eventos_excluidos_2027[caso3-regra04-ano2027] - ano sem registros: o aplicativo mostra vazio (regra 03) ou só "R$" (regra 04) e o código devolve "R$ 0,00" (ver DUVIDA-7, Apêndice E)
+36 passed, 5 xfailed in 0.10s
+\end{lstlisting}
+{\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base na saída do pytest.\par}
+
+O Código~\ref{cod:trechos-2029} traz linhas das fórmulas 02 e 03 ligadas à Figura~\ref{fig:teste-2029}. Nele e no Código~\ref{cod:trechos-2027-2028}, as linhas iniciadas por \texttt{//} foram acrescentadas para separar os trechos.
+
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Trechos das fórmulas 02 e 03 ligados à Figura~\ref{fig:teste-2029}}, label={cod:trechos-2029}, literate={ó}{{\'o}}1, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+// Fórmula 02
+    ThisItem.'Tipo de Custo'.Value = "Passagem";
+    "R$ " & Text(ThisItem.'QTD de Pessoas' * ThisItem.'Passagem individual';"[$-pt-BR]#.##0,00");
+// ...
+    !IsBlank(ThisItem.'Valor Custo Complementar');
+    "R$ " & Text(ThisItem.'Valor Custo Complementar';"[$-pt-BR]#.##0,00")
+// Fórmula 03
+                    Round('Valor Custo Complementar'; 2) +
+                    Round('Valor Seguro Viagem' * 'QTD de Pessoas'; 2) +
+                    Round('Passagem individual' * 'QTD de Pessoas'; 2)
+\end{lstlisting}
+\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base nas fórmulas copiadas do SIS Eventos.
+\end{minipage}
+
+O Código~\ref{cod:trechos-2027-2028} traz linhas das fórmulas 01 e 04 ligadas à Figura~\ref{fig:teste-2027-2028}.
+
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Trechos das fórmulas 01 e 04 ligados à Figura~\ref{fig:teste-2027-2028}}, label={cod:trechos-2027-2028}, literate={ó}{{\'o}}1, language={}, basicstyle={\fontsize{9}{11}\selectfont\ttfamily}, breaklines=true, upquote=true]
+// Fórmula 01
+        eventosNaoExcluidos: Filter(TB_EVENTOS; Excluido <> "*");
+// ...
+        Filter(
+            AddColumns(
+                anosDistintos;
+                QTD_EVENTOS;
+                CountIf(eventosNaoExcluidos; Year(DT_Inicio) = Value);
+// ...
+            ThisRecord.QTD_EVENTOS <> 0
+        );
+// Fórmula 04
+Coalesce(
+    "R$ " & Text(
+// ...
+        "[$-pt-BR]#.##0,00"
+    );
+    "-"
+)
+\end{lstlisting}
+\noindent\raggedright\footnotesize Fonte: elaborado pela autora, com base nas fórmulas copiadas do SIS Eventos.
+\end{minipage}
